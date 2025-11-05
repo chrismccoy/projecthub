@@ -1,0 +1,30 @@
+<%- include('../shared/head', { pageTitle: locals.headTitle ? `${headTitle} · ${site.appName} Admin` : `${site.appName} Admin`, noindex: true }) %>
+<body class="h-full bg-slate-100 text-slate-800">
+    <div class="flex min-h-full">
+        <%- include('sidebar') %>
+        <div class="admin-main">
+            <%- include('topbar') %>
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                <div class="page-head mb-6">
+                    <div class="min-w-0">
+                        <% if (locals.headCrumb) { %>
+                            <a href="<%= headCrumb.href %>" class="back-link mb-1.5">
+                                <%- icon('fa-solid fa-arrow-left', 'text-[11px]') %> <%= headCrumb.label %>
+                            </a>
+                        <% } %>
+                        <h1 class="text-xl font-semibold tracking-tight text-slate-900"><%= locals.headTitle || `${site.appName} Admin` %></h1>
+                        <% if (locals.headSubtitle) { %>
+                            <p class="mt-0.5 text-sm text-slate-500"><%= headSubtitle %></p>
+                        <% } %>
+                    </div>
+                    <% if (locals.headCount && headCount.value > 0) { %>
+                        <span class="pill bg-white ring-1 ring-slate-200"><%= headCount.value %> <%= headCount.label %></span>
+                    <% } %>
+                    <% if (locals.headActions && headActions.length > 0) { %>
+                        <div class="flex flex-wrap gap-2">
+                            <% headActions.forEach(action => { %>
+                                <a href="<%= action.href %>"<% if (action.target) { %> target="<%= action.target %>" rel="noopener"<% } %> class="btn<%= action.className ? ' ' + action.className : '' %>"><% if (action.icon) { %><%- icon(action.icon) %> <% } %><%= action.label %></a>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                </div>

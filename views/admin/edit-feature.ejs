@@ -1,0 +1,14 @@
+<%- include('../partials/admin/header', { headTitle: 'Edit feature list', headSubtitle: project.name, headCrumb: { href: adminPaths.features(feature.projectId), label: 'Feature list' }, navProject: project, activeNav: 'features' }) %>
+
+<section id="features-section">
+    <%- include('../partials/shared/notice', { kind: 'error', message: error }) %>
+
+    <div class="card">
+        <div class="card-head">
+            <%- icon('fa-solid fa-pen', 'text-brand-500') %> Feature list details
+        </div>
+        <%- include('../partials/admin/feature-form', { project, feature, currentVideoOption, keptVideo, screenshotFiles, uploadLimits }) %>
+    </div>
+</section>
+
+<%- include('../partials/admin/footer') %>

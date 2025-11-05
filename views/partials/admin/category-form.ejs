@@ -1,0 +1,23 @@
+<% const editing = Boolean(category); %>
+<form action="<%= editing ? adminPaths.editCategory(category.id) : adminPaths.addCategory %>" method="POST" class="card-body">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="name" class="field-label">Category name</label>
+    <input type="text" id="name" name="name" class="input" value="<%= form.name %>" maxlength="<%= form.nameMaxLength %>" required>
+    <% if (editing) { %>
+        <p class="help">The public address is <%= publicPaths.home({ category: category.slug }) %>. Renaming the category changes it.</p>
+    <% } %>
+    <%- include('category-pickers', { icons: form.icons, selectedIcon: form.selectedIcon, colors: form.colors, selectedColor: form.selectedColor }) %>
+    <label for="description" class="field-label mt-5">Description</label>
+    <textarea id="description" name="description" class="textarea min-h-[96px] font-sans text-sm/5" maxlength="<%= form.descriptionMaxLength %>" rows="3"><%= form.description %></textarea>
+    <p class="help">Optional. Up to <%= form.descriptionMaxLength %> characters. Shown on the public Categories page.</p>
+    <div class="act-row">
+        <% if (editing) { %>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+        <% } else { %>
+            <button type="submit" class="btn btn-primary">
+                <%- icon('fa-solid fa-plus') %> Add category
+            </button>
+        <% } %>
+        <a href="<%= adminPaths.categories %>" class="btn btn-quiet">Cancel</a>
+    </div>
+</form>

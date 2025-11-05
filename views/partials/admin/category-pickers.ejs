@@ -1,0 +1,15 @@
+<%- include('icon-picker', { pickerClass: 'mt-5', legend: 'Icon', name: 'icon', icons, selectedIcon, hint: 'Shown beside the category name.', defaultLabel: null, helpId: null }) %>
+
+<fieldset class="mt-5">
+    <legend class="field-label">Color</legend>
+    <div class="color-grid">
+        <% colors.forEach(color => { %>
+            <label class="color-swatch <%= color.classes %>" title="<%= color.label %>">
+                <input type="radio" name="color" value="<%= color.name %>" class="sr-only"<%= color.name === selectedColor ? ' checked' : '' %>>
+                <%- icon('fa-solid fa-check', 'color-check') %>
+                <span class="sr-only"><%= color.label %></span>
+            </label>
+        <% }) %>
+    </div>
+    <p class="help">Tints the icon on the category card.</p>
+</fieldset>

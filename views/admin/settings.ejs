@@ -1,0 +1,28 @@
+<%- include('../partials/admin/header', { headTitle: 'Settings', headSubtitle: 'Change the site text and list sizes without restarting.', activeNav: 'settings' }) %>
+
+<%- include('../partials/shared/notice', { kind: 'success', message: saved ? 'Settings saved.' : null, noticeClass: 'max-w-2xl' }) %>
+<%- include('../partials/shared/notice', { kind: 'error', message: error, noticeClass: 'max-w-2xl' }) %>
+
+<% const fieldPartials = { icon: 'settings-field-icon', choice: 'settings-field-choice' }; %>
+<form action="<%= adminPaths.settings %>" method="POST" class="mt-6 max-w-2xl space-y-6" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% groups.forEach(group => { %>
+        <section class="card">
+            <div class="card-head"><%= group.title %></div>
+            <div class="card-body space-y-5">
+                <% group.fields.forEach(field => { %>
+                    <div>
+                        <%- include('../partials/admin/' + (fieldPartials[field.kind] || 'settings-field-input'), { field }) %>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+    <% }) %>
+    <div class="act-row">
+        <button type="submit" class="btn btn-primary">
+            <%- icon('fa-solid fa-check') %> Save settings
+        </button>
+    </div>
+</form>
+
+<%- include('../partials/admin/footer') %>

@@ -1,0 +1,7 @@
+<% if (message) { %>
+    <% const success = kind === 'success'; %>
+    <div class="notice <%= success ? 'notice-success' : 'notice-error' %><%= locals.noticeClass ? ' ' + noticeClass : '' %>"<% if (success) { %> role="status"<% } %>>
+        <%- icon(success ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-exclamation') %>
+        <span><%= message %></span>
+    </div>
+<% } %>

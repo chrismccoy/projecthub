@@ -1,0 +1,10 @@
+<%- include('../partials/admin/header', { headTitle: 'Edit project', headSubtitle: project.name, headCrumb: { href: adminPaths.projects, label: 'All projects' }, navProject: project, activeNav: 'edit-project' }) %>
+
+<div class="card max-w-2xl">
+    <div class="card-head">
+        <%- icon('fa-solid fa-pen', 'text-brand-500') %> Project details
+    </div>
+    <%- include('../partials/admin/project-form', { project, form, categories, from }) %>
+</div>
+
+<%- include('../partials/admin/footer') %>

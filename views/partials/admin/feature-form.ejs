@@ -1,0 +1,115 @@
+<% const editing = Boolean(feature); %>
+<% const videoOption = currentVideoOption || 'none'; %>
+<form action="<%= adminPaths.saveFeature(project.id) %>" method="POST" enctype="multipart/form-data" class="card-body space-y-5 pt-9" data-role="feature-form" data-video-option="<%= videoOption %>" data-video-url="<%= editing ? (feature.videoUrl || '') : '' %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% if (editing) { %>
+        <input type="hidden" name="featureId" value="<%= feature.id %>">
+    <% } %>
+
+    <div>
+        <label for="title" class="field-label">Title</label>
+        <input type="text" id="title" name="title" class="input" value="<%= editing ? feature.title : '' %>" placeholder="Core Features" required>
+        <p class="help">For example "Core Features" or "Upcoming Features".</p>
+    </div>
+    <%- include('markdown-field', { id: 'content', name: 'content', value: editing ? feature.content : '', rows: 10, label: 'Content (Markdown)' }) %>
+
+    <div>
+        <label for="markdownFile" class="field-label">Markdown document (optional)</label>
+        <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="btn btn-quiet" data-role="md-trigger">
+                <%- icon('fa-solid fa-file-arrow-up') %> Browse .md file
+            </button>
+            <input type="file" id="markdownFile" accept=".md,text/markdown" class="hidden" data-role="md-input">
+            <p class="text-xs text-slate-500">A .md file fills in the content field.</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+            <label for="projectLink" class="field-label">Project link (optional)</label>
+            <input type="url" id="projectLink" name="projectLink" class="input" value="<%= editing ? (feature.projectLink || '') : '' %>" placeholder="https://github.com/myproject">
+        </div>
+        <div>
+            <label for="purchaseLink" class="field-label">Purchase link (optional)</label>
+            <input type="url" id="purchaseLink" name="purchaseLink" class="input" value="<%= editing ? (feature.purchaseLink || '') : '' %>" placeholder="https://myproject.com/buy">
+        </div>
+    </div>
+
+    <% if (screenshotFiles.length > 0) { %>
+        <div>
+            <p class="field-label">Current screenshots</p>
+            <div class="file-list mt-0" data-role="existing-screenshots">
+                <% screenshotFiles.forEach(screenshot => { %>
+                    <div class="file-item existing-file-item">
+                        <img src="<%= screenshot.url %>" alt="Existing Screenshot">
+                        <span class="file-name"><%= screenshot.name %></span>
+                        <button type="button" class="remove-existing-file" aria-label="Remove">&times;</button>
+                        <input type="hidden" name="existingScreenshots" value="<%= screenshot.url %>">
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    <% } %>
+
+    <div>
+        <label for="newScreenshots" class="field-label"><%= editing ? 'New screenshots' : 'Screenshots' %></label>
+        <div class="dropzone" data-role="screenshot-dropzone">
+            <%- icon('fa-solid fa-images', 'dropzone-icon mb-2') %>
+            <p class="dropzone-text">Drag and drop files here, or click to browse</p>
+            <input type="file" id="newScreenshots" name="newScreenshots" multiple accept="image/*" class="hidden" data-role="screenshot-input">
+        </div>
+        <p class="help">Up to <%= uploadLimits.screenshots %> images, <%= uploadLimits.fileMegabytes %>MB each. JPG, PNG, GIF or WebP.</p>
+        <div class="file-list" data-role="screenshot-preview"></div>
+    </div>
+
+    <div class="border-t border-slate-200 pt-5">
+        <p class="field-label">Video (optional)</p>
+        <div class="flex flex-wrap gap-2">
+            <% [['none', 'No video'], ['embed', 'Embed link'], ['upload', 'Upload video']].forEach(([value, label]) => { %>
+                <label class="radio-option">
+                    <input type="radio" name="videoOption" value="<%= value %>" <%= videoOption === value ? 'checked' : '' %>>
+                    <span><%= label %></span>
+                </label>
+            <% }) %>
+        </div>
+
+        <div class="sub-panel <%= videoOption === 'embed' ? '' : 'hidden' %>" data-role="embed-section">
+            <label for="videoEmbedUrl" class="field-label">Video embed URL</label>
+            <input type="url" id="videoEmbedUrl" name="videoEmbedUrl" class="input" value="<%= videoOption === 'embed' && editing ? feature.videoUrl : '' %>" placeholder="https://www.youtube.com/embed/dQw4w9WgXcQ" data-role="embed-input">
+            <p class="help">Use the embed URL from YouTube or Vimeo, such as youtube.com/embed/...</p>
+        </div>
+
+        <div class="sub-panel <%= videoOption === 'upload' ? '' : 'hidden' %>" data-role="upload-section">
+            <% if (keptVideo) { %>
+                <div data-role="kept-video">
+                    <p class="field-label">Current video</p>
+                    <div class="file-item mb-4">
+                        <video src="<%= keptVideo.url %>" controls class="h-auto! min-h-[320px] bg-slate-900"></video>
+                        <span class="file-name"><%= keptVideo.name %></span>
+                        <input type="hidden" name="existingVideoPath" value="<%= keptVideo.url %>" data-role="kept-video-input">
+                    </div>
+                </div>
+            <% } %>
+
+            <label for="newVideo" class="field-label"><%= keptVideo ? 'Upload a new video' : 'Upload a video' %></label>
+            <div class="dropzone" data-role="video-dropzone">
+                <%- icon('fa-solid fa-film', 'dropzone-icon mb-2') %>
+                <p class="dropzone-text">Drag and drop a file here, or click to browse</p>
+                <input type="file" id="newVideo" name="newVideo" accept="video/*" class="hidden" data-role="video-input">
+            </div>
+            <p class="help">One video, up to <%= uploadLimits.fileMegabytes %>MB. MP4, WebM or Ogg.</p>
+            <div class="file-list" data-role="video-preview"></div>
+        </div>
+    </div>
+
+    <div class="act-row border-t border-slate-200 pt-5">
+        <% if (editing) { %>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a href="<%= adminPaths.features(project.id) %>" class="btn btn-quiet">Cancel</a>
+        <% } else { %>
+            <button type="submit" class="btn btn-primary">
+                <%- icon('fa-solid fa-check') %> Add feature list
+            </button>
+        <% } %>
+    </div>
+</form>

@@ -1,0 +1,76 @@
+<% const headActions = feature ? [{ href: publicPaths.project(project.slug), label: 'Public page', icon: 'fa-solid fa-arrow-up-right-from-square', className: 'btn-quiet', target: '_blank' }] : []; %>
+<%- include('../partials/admin/header', { headTitle: 'Feature list', headSubtitle: project.name, headCrumb: { href: adminPaths.projects, label: 'All projects' }, headActions, navProject: project, activeNav: 'features' }) %>
+
+<section id="features-section">
+    <%- include('../partials/shared/notice', { kind: 'error', message: error }) %>
+
+    <% if (!feature) { %>
+        <div class="card">
+            <div class="card-head">
+                <%- icon('fa-solid fa-plus', 'text-brand-500') %> Add the feature list
+            </div>
+            <%- include('../partials/admin/feature-form', { project, feature: null, currentVideoOption, keptVideo, screenshotFiles, uploadLimits }) %>
+        </div>
+    <% } else { %>
+        <div class="card">
+            <div class="card-head flex-wrap">
+                <%- icon('fa-solid fa-list-check', 'text-brand-500') %>
+                <span class="min-w-0 flex-1 truncate"><%= feature.title %></span>
+                <div class="default-actions flex items-center gap-2">
+                    <a href="<%= adminPaths.editFeature(feature.id) %>" class="btn btn-sm btn-primary">Edit</a>
+                    <button type="button" data-action="ask-delete" class="btn btn-sm btn-danger">Delete</button>
+                </div>
+                <%- include('../partials/admin/delete-confirm', { action: adminPaths.deleteFeature(feature.id), itemName: feature.title, from: null }) %>
+            </div>
+            <div class="card-body space-y-6">
+                <div class="<%= markdownClass('feature-box') %>">
+                    <%- markdown(feature.content || 'No content provided.') %>
+                </div>
+
+                <% if (feature.projectLink || feature.purchaseLink) { %>
+                    <dl class="detail-grid">
+                        <% if (feature.projectLink) { %>
+                            <div>
+                                <dt class="section-label">Project link</dt>
+                                <dd class="mt-1 break-all"><a href="<%= feature.projectLink %>" target="_blank" rel="noopener" class="text-brand-600 hover:underline"><%= feature.projectLink %></a></dd>
+                            </div>
+                        <% } %>
+                        <% if (feature.purchaseLink) { %>
+                            <div>
+                                <dt class="section-label">Purchase link</dt>
+                                <dd class="mt-1 break-all"><a href="<%= feature.purchaseLink %>" target="_blank" rel="noopener" class="text-brand-600 hover:underline"><%= feature.purchaseLink %></a></dd>
+                            </div>
+                        <% } %>
+                    </dl>
+                <% } %>
+
+                <% if (feature.screenshots && feature.screenshots.length > 0) { %>
+                    <div>
+                        <p class="section-label mb-2">Screenshots</p>
+                        <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <% feature.screenshots.forEach((screenshot, index) => { %>
+                                <a href="<%= screenshot %>" class="screenshot-thumbnail thumb" data-index="<%= index %>">
+                                    <img src="<%= screenshot %>" alt="Screenshot preview" class="h-40 w-full object-cover">
+                                </a>
+                            <% }) %>
+                        </div>
+                    </div>
+                <% } %>
+
+                <% if (feature.videoUrl) { %>
+                    <div>
+                        <p class="section-label mb-2">Video</p>
+                        <%- include('../partials/shared/video', { videoUrl: feature.videoUrl, videoClass: 'max-w-3xl' }) %>
+                        <p class="help break-all"><%= feature.videoUrl %></p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    <% } %>
+</section>
+
+<% if (feature && feature.screenshots && feature.screenshots.length > 0) { %>
+    <%- include('../partials/shared/lightbox') %>
+<% } %>
+
+<%- include('../partials/admin/footer') %>

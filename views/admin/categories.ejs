@@ -1,0 +1,58 @@
+<%- include('../partials/admin/header', { headTitle: 'Categories', headSubtitle: 'Group projects so visitors can filter them.', topbarAction: { href: adminPaths.newCategory, label: 'New category' }, headCount: { value: categories.length, label: plural(categories.length, 'category', 'categories') }, activeNav: 'categories' }) %>
+
+<section id="categories-section" class="space-y-6">
+    <%- include('../partials/shared/notice', { kind: 'error', message: error }) %>
+
+    <div class="card">
+        <div class="card-head">
+            <%- icon('fa-solid fa-tags', 'text-brand-500') %> Your categories
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table data-table-stack">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th class="hidden md:table-cell">Address</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (categories.length === 0) { %>
+                        <tr>
+                            <td class="card-empty" colspan="3">No categories yet. <a href="<%= adminPaths.newCategory %>" class="font-medium text-brand-600 hover:underline">Add your first category</a>.</td>
+                        </tr>
+                    <% } %>
+                    <% categories.forEach(category => { %>
+                        <% const address = publicPaths.home({ category: category.slug }); %>
+                        <% const projectCount = `${category.projectCount} ${plural(category.projectCount, 'project')}`; %>
+                        <tr class="category-row">
+                            <td class="font-medium text-slate-900">
+                                <div class="flex items-center gap-3">
+                                    <span class="category-icon <%= categoryColorClasses(category.color) %>"><%- icon('fa-solid fa-' + category.icon) %></span>
+                                    <span class="min-w-0"><%= category.name %><span class="cell-meta mt-0.5"><span class="md:hidden"><%= address %> · </span><%= projectCount %></span></span>
+                                </div>
+                            </td>
+                            <td class="hidden md:table-cell"><span class="chip"><%= address %></span></td>
+                            <td class="row-actions-cell">
+                                <div class="row-actions default-actions">
+                                    <% if (category.projectCount > 0) { %>
+                                        <a href="<%= adminPaths.editCategory(category.id) %>" class="btn btn-sm btn-primary row-action-full">Edit</a>
+                                        <span class="in-use-note" title="Category has <%= projectCount %>">In use<span class="sr-only">. Category has <%= projectCount %></span></span>
+                                    <% } else { %>
+                                        <a href="<%= adminPaths.editCategory(category.id) %>" class="btn btn-sm btn-primary row-action-half">Edit</a>
+                                        <button type="button" data-action="ask-delete" class="btn btn-sm btn-danger row-action-half">Delete</button>
+                                    <% } %>
+                                </div>
+                                <% if (category.projectCount === 0) { %>
+                                    <%- include('../partials/admin/delete-confirm', { action: adminPaths.deleteCategory(category.id), itemName: category.name, from: null }) %>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/admin/footer') %>

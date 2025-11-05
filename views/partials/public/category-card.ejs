@@ -1,0 +1,15 @@
+<a href="<%= publicPaths.home({ category: category.slug }) %>" class="project-card group">
+    <span class="project-card-cover category-card-cover <%= categoryColorClasses(category.color) %>" aria-hidden="true"><%- icon('fa-solid fa-' + category.icon) %></span>
+    <span class="project-card-body">
+        <span class="category-card-name"><%= category.name %></span>
+        <% if (category.description) { %>
+            <span class="category-card-desc block"><%= category.description %></span>
+        <% } %>
+        <span class="category-card-count"><span class="category-card-number"><%= category.projectCount %></span> <span class="category-card-unit"><%= plural(category.projectCount, 'project') %></span></span>
+    </span>
+    <span class="category-card-more">
+        <%- icon('fa-regular fa-folder-open', 'text-xs') %>
+        <span class="hidden sm:inline">View category</span>
+        <%- icon('fa-solid fa-chevron-right', 'category-card-chevron') %>
+    </span>
+</a>

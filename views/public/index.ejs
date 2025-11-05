@@ -1,0 +1,22 @@
+<% const jump = { count: projectCount, icon: 'fa-solid fa-' + (activeCategory ? activeCategory.icon : site.logoIcon), singular: 'project', plural: 'projects', suffix: activeCategory ? `in ${activeCategory.name}` : null }; %>
+<%- include('../partials/public/header', { navActive: activeCategory ? 'categories' : 'projects', heroPartial: 'hero', heroData: { heading: site.homeTitle, subtitle: site.homeSubtitle, jump } }) %>
+
+<% if (categoryChips.length > 0) { %>
+    <%- include('../partials/shared/filter-chips', { label: 'Filter by category', items: categoryChips }) %>
+<% } %>
+
+<% if (featured.length > 0 || projects.length > 0) { %>
+    <div id="projects" class="project-grid scroll-mt-20">
+        <% featured.forEach(project => { %>
+            <%- include('../partials/public/project-card', { project, pinned: true }) %>
+        <% }) %>
+        <% projects.forEach(project => { %>
+            <%- include('../partials/public/project-card', { project, pinned: false }) %>
+        <% }) %>
+    </div>
+    <%- include('../partials/shared/pager', { pagination, pathFor: (n) => publicPaths.home({ category: activeCategory && activeCategory.slug, page: n }) }) %>
+<% } else { %>
+    <%- include('../partials/shared/empty-state', { iconName: 'fa-solid fa-box-open', heading: 'No projects published', text: 'Check back later for new project updates and features.' }) %>
+<% } %>
+
+<%- include('../partials/public/footer') %>

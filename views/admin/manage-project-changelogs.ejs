@@ -1,0 +1,48 @@
+<%- include('../partials/admin/header', { headTitle: 'Changelog', headSubtitle: project.name, headCrumb: { href: adminPaths.projects, label: 'All projects' }, headCount: { value: changelogs.length, label: plural(changelogs.length, 'entry', 'entries') }, navProject: project, activeNav: 'changelogs' }) %>
+
+<%- include('../partials/shared/notice', { kind: 'error', message: error, noticeClass: 'max-w-2xl' }) %>
+
+<section id="changelogs-section" class="grid grid-cols-1 gap-6 xl:grid-cols-5">
+    <div class="card self-start xl:col-span-2">
+        <div class="card-head">
+            <%- icon('fa-solid fa-plus', 'text-brand-500') %> Add a new entry
+        </div>
+        <form action="<%= adminPaths.addChangelog(project.id) %>" method="POST" class="card-body space-y-4 pt-8">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <%- include('../partials/admin/changelog-fields', { values: draft, projects: null }) %>
+            <button type="submit" class="btn btn-primary">
+                <%- icon('fa-solid fa-plus') %> Add entry
+            </button>
+        </form>
+    </div>
+
+    <div class="space-y-4 xl:col-span-3">
+        <% if (changelogs.length === 0) { %>
+            <%- include('../partials/shared/empty-state', { iconName: null, heading: 'No entries yet', text: 'Add the first changelog entry for this project.' }) %>
+        <% } %>
+        <% changelogs.forEach(log => { %>
+            <div class="card">
+                <div class="card-head flex-wrap">
+                    <span class="chip chip-brand">v<%= log.version %></span>
+                    <%- include('../partials/shared/changelog-type', { type: log.type }) %>
+                    <span class="min-w-0 flex-1 truncate"><%= log.title %></span>
+                    <span class="text-xs font-normal text-slate-400"><%= formatDate(log.date, 'short') %></span>
+                </div>
+                <div class="card-body">
+                    <div class="<%= markdownClass() %>">
+                        <%- markdown(log.content || 'No content provided.') %>
+                    </div>
+                    <div class="form-actions mt-4">
+                        <div class="default-actions flex items-center gap-2">
+                            <a href="<%= adminPaths.editChangelog(log.id) %>" class="btn btn-sm btn-primary">Edit</a>
+                            <button type="button" data-action="ask-delete" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                        <%- include('../partials/admin/delete-confirm', { action: adminPaths.deleteChangelog(log.id), itemName: log.title, from: null }) %>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<%- include('../partials/admin/footer') %>

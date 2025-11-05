@@ -1,0 +1,13 @@
+<%- include('../partials/public/header', { navActive: 'categories', heroPartial: 'hero', heroData: { heading: 'Categories', subtitle: site.categoriesSubtitle, jump: null } }) %>
+
+<% if (categories.length > 0) { %>
+    <div class="project-grid">
+        <% categories.forEach(category => { %>
+            <%- include('../partials/public/category-card', { category }) %>
+        <% }) %>
+    </div>
+<% } else { %>
+    <%- include('../partials/shared/empty-state', { iconName: 'fa-solid fa-tags', heading: 'No categories yet', text: 'Categories appear here once they have a published project.' }) %>
+<% } %>
+
+<%- include('../partials/public/footer') %>

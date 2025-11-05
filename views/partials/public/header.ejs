@@ -1,0 +1,29 @@
+<%- include('../shared/head', { pageTitle: locals.title ? `${title} · ${site.appName}` : site.appName, noindex: Boolean(locals.noindex) }) %>
+<body class="site-body">
+    <header class="pub-header-sticky">
+        <div class="pub-bar">
+            <%- include('../shared/brand', { href: publicPaths.home(), hideMarkOnPhone: true }) %>
+            <nav class="pub-nav" aria-label="Main">
+                <% const navCurrent = (section, href) => (locals.navActive !== section ? null : locals.canonicalPath === href ? 'page' : 'true'); %>
+                <% const navLinks = [
+                    { section: 'projects', label: 'Projects', href: publicPaths.home(), extraClass: 'hidden sm:inline-flex' },
+                    { section: 'categories', label: 'Categories', href: publicPaths.categories(), extraClass: null },
+                    { section: 'updates', label: 'Updates', href: publicPaths.updates(), extraClass: null },
+                ]; %>
+                <% navLinks.forEach(link => { %>
+                    <% const current = navCurrent(link.section, link.href); %>
+                    <a href="<%= link.href %>" class="pub-nav-link<%= link.extraClass ? ' ' + link.extraClass : '' %>"<% if (current) { %> aria-current="<%= current %>"<% } %>><%= link.label %></a>
+                <% }) %>
+            </nav>
+            <a href="<%= publicPaths.search() %>" class="search-trigger" data-search-open aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
+                <%- icon('fa-solid fa-magnifying-glass') %>
+                <span class="hidden sm:inline">Search…</span>
+                <kbd data-search-key class="search-kbd hidden sm:inline">Ctrl K</kbd>
+            </a>
+        </div>
+    </header>
+    <% if (locals.heroPartial) { %>
+        <%- include(heroPartial, heroData) %>
+    <% } %>
+
+    <main class="pub-main w-full flex-1">

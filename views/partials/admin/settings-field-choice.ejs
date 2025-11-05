@@ -1,0 +1,16 @@
+<fieldset aria-describedby="<%= field.key %>-hint">
+    <legend class="field-label"><%= field.label %></legend>
+    <div class="choice-tiles">
+        <label class="choice-tile">
+            <input type="radio" name="<%= field.key %>" value="" class="sr-only"<%= field.value === '' ? ' checked' : '' %>>
+            <span>Use default</span>
+        </label>
+        <% field.options.forEach(option => { %>
+            <label class="choice-tile">
+                <input type="radio" name="<%= field.key %>" value="<%= option.value %>" class="sr-only"<%= field.value === option.value ? ' checked' : '' %>>
+                <span><%= option.label %></span>
+            </label>
+        <% }) %>
+    </div>
+</fieldset>
+<p id="<%= field.key %>-hint" class="help wrap-break-word"><%= field.hint %></p>

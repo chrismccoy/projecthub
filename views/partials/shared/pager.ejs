@@ -1,0 +1,23 @@
+<% if (pagination.pageCount > 1) { %>
+<nav class="pager" aria-label="Pagination">
+  <% if (pagination.hasPrev) { %>
+    <a class="pager-link" href="<%= pathFor(pagination.page - 1) %>" rel="prev">
+      <%- icon('fa-solid fa-chevron-left') %><span>Previous</span>
+    </a>
+  <% } %>
+  <% for (const n of pageNumbers(pagination.page, pagination.pageCount)) { %>
+    <% if (n === 'gap') { %>
+      <span class="pager-gap" aria-hidden="true">…</span>
+    <% } else if (n === pagination.page) { %>
+      <span class="pager-link pager-current" aria-current="page"><span class="sr-only">Page </span><%= n %></span>
+    <% } else { %>
+      <a class="pager-link" href="<%= pathFor(n) %>"><span class="sr-only">Page </span><%= n %></a>
+    <% } %>
+  <% } %>
+  <% if (pagination.hasNext) { %>
+    <a class="pager-link" href="<%= pathFor(pagination.page + 1) %>" rel="next">
+      <span>Next</span><%- icon('fa-solid fa-chevron-right') %>
+    </a>
+  <% } %>
+</nav>
+<% } %>

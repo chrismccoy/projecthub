@@ -1,0 +1,21 @@
+<header class="topbar">
+    <%- include('../shared/brand', { href: adminPaths.projects, brandClass: 'whitespace-nowrap lg:hidden' }) %>
+    <span class="flex-1"></span>
+    <a href="<%= publicPaths.home() %>" target="_blank" rel="noopener" class="btn btn-quiet shrink-0">
+        <%- icon('fa-solid fa-globe') %> <span class="hidden sm:inline">View site</span>
+    </a>
+    <% const primaryAction = locals.topbarAction || { href: adminPaths.newProject, label: 'New project' } %>
+    <a href="<%= primaryAction.href %>" class="btn btn-primary shrink-0" aria-label="<%= primaryAction.label %>">
+        <%- icon('fa-solid fa-plus') %> <span class="hidden sm:inline"><%= primaryAction.label %></span>
+    </a>
+</header>
+
+<nav class="mobile-nav">
+    <% adminNav(locals.navProject).filter(item => item.mobile).forEach(item => { %>
+        <a href="<%= item.href %>"<%- locals.activeNav === item.key ? ' aria-current="page"' : '' %> class="mobile-nav-link <%= locals.activeNav === item.key ? 'font-medium text-brand-600' : 'text-slate-500' %>"><%= item.label %></a>
+    <% }) %>
+    <form action="<%= adminPaths.logout %>" method="POST" class="inline">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="mobile-nav-link text-slate-500">Log out</button>
+    </form>
+</nav>

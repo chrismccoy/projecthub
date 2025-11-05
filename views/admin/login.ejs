@@ -1,0 +1,39 @@
+<%- include('../partials/shared/head', { pageTitle: `Sign in · ${site.appName} Admin`, noindex: true }) %>
+<body class="h-full bg-slate-100 text-slate-800">
+    <header class="pub-header">
+        <div class="login-bar">
+            <%- include('../partials/shared/brand', { href: publicPaths.home() }) %>
+        </div>
+    </header>
+
+    <main class="pub-main">
+        <div class="centre">
+            <form action="<%= adminPaths.login %>" method="POST" class="panel">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="panel-head">
+                    <h1 class="text-lg font-semibold tracking-tight text-slate-900">Sign in</h1>
+                    <p class="mt-1 text-[13px] text-slate-500">Log in to manage your projects.</p>
+                </div>
+
+                <%- include('../partials/shared/notice', { kind: 'error', message: locals.error }) %>
+
+                <div class="mb-4">
+                    <label for="username" class="field-label">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username" class="input" />
+                </div>
+
+                <div class="mb-5">
+                    <label for="password" class="field-label">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password" class="input" />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">Sign in</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="pub-foot">
+        <%= site.footerLine %>
+    </footer>
+</body>
+</html>

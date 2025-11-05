@@ -1,0 +1,23 @@
+<% if (projects.length > 0) { %>
+    <section class="mt-6" aria-labelledby="search-projects">
+        <h2 id="search-projects" class="results-heading">Projects</h2>
+        <div class="project-grid mt-2">
+            <% projects.forEach(project => { %>
+                <%- include('project-card', { project, pinned: project.featured }) %>
+            <% }) %>
+        </div>
+        <% if (total > projectLimit) { %>
+            <p class="mt-3 text-sm text-slate-500">Showing the first <%= projectLimit %> matches. Try more words to narrow it down.</p>
+        <% } %>
+    </section>
+<% } %>
+<% if (categories.length > 0) { %>
+    <section class="mt-6" aria-labelledby="search-categories">
+        <h2 id="search-categories" class="results-heading">Categories</h2>
+        <div class="project-grid mt-2">
+            <% categories.forEach(category => { %>
+                <%- include('category-card', { category }) %>
+            <% }) %>
+        </div>
+    </section>
+<% } %>

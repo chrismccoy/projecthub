@@ -1,0 +1,7 @@
+<%- include('../partials/shared/head', { pageTitle: `Access Denied · ${site.appName}`, noindex: true }) %>
+<body class="h-full bg-slate-100 text-slate-800">
+    <main class="pub-main">
+        <%- include('../partials/shared/status-panel', { panelIcon: 'fa-solid fa-shield-halved', panelTone: 'danger', panelHeading: 'Access Denied', panelMessage: 'This address is not on the allow list for this install.', panelStack: null, panelLink: null }) %>
+    </main>
+</body>
+</html>

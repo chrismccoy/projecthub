@@ -1,0 +1,190 @@
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-1.5 text-sm font-medium;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-quiet {
+    @apply border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply gap-1.5 rounded-md px-2.5 py-1 text-xs;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .card-head {
+    @apply flex items-center gap-2.5 border-b border-slate-200 px-4 py-3 text-[13px] font-semibold text-slate-900;
+  }
+  .card-body {
+    @apply p-4;
+  }
+  .card-empty {
+    @apply p-6 text-center text-sm text-slate-400;
+  }
+  .pill,
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md bg-slate-100 py-0.5 text-2xs;
+  }
+  .pill {
+    @apply px-2.5 font-semibold tabular-nums text-slate-600;
+  }
+  .pill-green {
+    @apply bg-green-100 text-green-700;
+  }
+  .pill-amber {
+    @apply bg-amber-100 text-amber-700;
+  }
+  .pill-indigo {
+    @apply bg-indigo-50 text-indigo-700;
+  }
+  .chip {
+    @apply px-2 text-slate-500;
+  }
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .empty {
+    @apply rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center;
+  }
+  .notice {
+    @apply mb-[18px] flex items-start gap-2.5 rounded-lg border px-3.5 py-[11px] text-[13px];
+  }
+  .notice-error {
+    @apply border-red-200 bg-red-50 text-red-700;
+  }
+  .notice-success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+  .centre {
+    @apply flex min-h-[60vh] items-center justify-center;
+  }
+  .panel {
+    @apply mx-auto w-full max-w-[380px] rounded-2xl border border-slate-200 bg-white p-[30px];
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  .panel-head {
+    @apply mb-[22px] text-center;
+  }
+  .badge-featured {
+    @apply inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-amber-700;
+  }
+  .badge-featured-link {
+    @apply transition hover:bg-amber-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500;
+  }
+  .chip-hero,
+  .badge-featured-hero {
+    @apply bg-white/15 text-white ring-1 ring-inset ring-white/20;
+  }
+  .chip-brand {
+    @apply bg-indigo-50 text-indigo-700;
+  }
+  .lightbox-overlay {
+    @apply fixed inset-0 z-50 items-center justify-center bg-slate-950/90 p-2 backdrop-blur-xs sm:p-6;
+    display: none;
+  }
+  .lightbox-content {
+    @apply max-w-5xl sm:rounded-xl sm:bg-white sm:p-3 sm:shadow-2xl;
+  }
+  .lightbox-image {
+    @apply mx-auto block max-h-[85vh] w-auto max-w-full rounded-lg object-contain;
+  }
+  .lightbox-close {
+    @apply fixed right-3 top-3 z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white/95 text-2xl leading-none text-slate-700 shadow-lg hover:bg-white hover:text-slate-900 sm:right-5 sm:top-5;
+  }
+  .thumb {
+    @apply block overflow-hidden rounded-lg border border-slate-200 bg-slate-50 transition hover:border-brand-500 hover:shadow-md;
+  }
+  .back-to-top {
+    @apply focus-ring invisible fixed z-30 grid h-11 w-11 translate-y-2 cursor-pointer place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-lg transition duration-200 hover:bg-brand-700 focus-visible:ring-offset-2;
+    pointer-events: none;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    right: calc(1rem + env(safe-area-inset-right));
+  }
+  .back-to-top.is-visible {
+    @apply visible translate-y-0 opacity-100;
+    pointer-events: auto;
+  }
+  @media (min-width: 640px) {
+    .back-to-top {
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      right: calc(1.5rem + env(safe-area-inset-right));
+    }
+  }
+  @media print {
+    .back-to-top {
+      display: none;
+    }
+  }
+  .filter-chips {
+    @apply -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0;
+  }
+  .filter-chip {
+    @apply tile-interactive inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap px-3.5 text-sm font-medium text-slate-700;
+  }
+  .pager {
+    @apply mt-8 flex flex-wrap items-center justify-center gap-1.5;
+  }
+  .pager-link {
+    @apply tile-interactive inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 px-3 text-sm font-medium text-slate-700;
+  }
+  .filter-chip-active,
+  .pager-current {
+    @apply border-brand-600 bg-brand-600 text-white hover:border-brand-600 hover:text-white;
+  }
+  .pager-gap {
+    @apply inline-flex min-h-[40px] min-w-[24px] items-center justify-center text-slate-400;
+  }
+  .brand-link {
+    @apply flex min-w-0 items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold tracking-tight text-slate-900;
+  }
+  .brand-mark {
+    @apply grid h-[26px] w-[26px] shrink-0 place-items-center rounded-lg bg-linear-to-br/srgb from-brand-500 to-brand-700 text-xs text-white;
+  }
+  .icon-circle {
+    @apply mx-auto grid h-12 w-12 place-items-center rounded-full;
+  }
+  .video-frame {
+    @apply relative aspect-video overflow-hidden rounded-lg border border-slate-200 bg-slate-900;
+  }
+  .video-media {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+}
+
+@layer utilities {
+  .notice i {
+    @apply mt-0.5;
+  }
+  .chip-brand i {
+    @apply text-indigo-400;
+  }
+  .markdown-body,
+  .markdown-preview {
+    @apply prose-slate max-w-none prose-a:text-brand-600;
+    --tw-prose-body: var(--color-slate-700);
+    --tw-prose-headings: var(--color-slate-900);
+    --tw-prose-lead: var(--color-slate-600);
+    --tw-prose-links: var(--color-slate-900);
+    --tw-prose-bold: var(--color-slate-900);
+    --tw-prose-counters: var(--color-slate-500);
+    --tw-prose-bullets: var(--color-slate-300);
+    --tw-prose-hr: var(--color-slate-200);
+    --tw-prose-quotes: var(--color-slate-900);
+    --tw-prose-quote-borders: var(--color-slate-200);
+    --tw-prose-captions: var(--color-slate-500);
+    --tw-prose-kbd: var(--color-slate-900);
+    --tw-prose-kbd-shadows: rgb(15 23 42 / 0.1);
+    --tw-prose-code: var(--color-slate-900);
+    --tw-prose-pre-code: var(--color-slate-200);
+    --tw-prose-pre-bg: var(--color-slate-800);
+    --tw-prose-th-borders: var(--color-slate-300);
+    --tw-prose-td-borders: var(--color-slate-200);
+  }
+}

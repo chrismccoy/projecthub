@@ -1,0 +1,15 @@
+<% const jump = { count: pagination.total, icon: 'fa-solid fa-star', singular: 'featured project', plural: 'featured projects', suffix: null }; %>
+<%- include('../partials/public/header', { navActive: null, heroPartial: 'hero', heroData: { heading: 'Featured projects', subtitle: site.featuredSubtitle, jump } }) %>
+
+<% if (projects.length > 0) { %>
+    <div id="projects" class="project-grid scroll-mt-20">
+        <% projects.forEach(project => { %>
+            <%- include('../partials/public/project-card', { project, pinned: true }) %>
+        <% }) %>
+    </div>
+    <%- include('../partials/shared/pager', { pagination, pathFor: (n) => publicPaths.featured({ page: n }) }) %>
+<% } else { %>
+    <%- include('../partials/shared/empty-state', { iconName: 'fa-solid fa-thumbtack', heading: 'No featured projects yet.', text: 'Projects the site owner pins will appear here.' }) %>
+<% } %>
+
+<%- include('../partials/public/footer') %>

@@ -1,0 +1,72 @@
+<%- include('../partials/public/header', { navActive: 'projects', heroPartial: 'project-hero', heroData: { project, category, feature, latest: changelogs[0] } }) %>
+
+<div class="project-layout">
+    <section class="lg:col-span-2">
+        <% if (feature) { %>
+            <article class="card">
+                <div class="card-head">
+                    <%- icon('fa-solid fa-list-check', 'text-brand-500') %>
+                    <%= feature.title %>
+                </div>
+                <%- include('../partials/public/screenshot-gallery', { screenshots: feature.screenshots || [], title: feature.title }) %>
+                <div class="card-body">
+                    <div class="<%= markdownClass('', { small: false }) %>">
+                        <%- markdown(feature.content) %>
+                    </div>
+
+                    <% if (feature.videoUrl) { %>
+                        <h2 class="section-label mb-3 mt-8">Video overview</h2>
+                        <%- include('../partials/shared/video', { videoUrl: feature.videoUrl, videoClass: null }) %>
+                    <% } %>
+                </div>
+            </article>
+        <% } else { %>
+            <%- include('../partials/shared/empty-state', { iconName: null, heading: 'No features published', text: 'The feature list for this project has not been published yet.' }) %>
+        <% } %>
+    </section>
+
+    <aside class="lg:col-start-3 lg:row-span-2 lg:row-start-1">
+        <div class="card">
+            <div class="card-head">
+                <%- icon('fa-solid fa-clock-rotate-left', 'text-brand-500') %>
+                Changelog
+                <% if (changelogs.length > 0) { %><span class="pill ml-auto"><%= changelogs.length %></span><% } %>
+            </div>
+            <% if (changelogs.length > 0) { %>
+                <ol class="timeline">
+                    <% changelogs.forEach((log, index) => { %>
+                        <% const typeStyle = changelogStyle(log.type); %>
+                        <li class="timeline-item">
+                            <span class="timeline-dot <%= typeStyle.dot %> <%= index === 0 ? 'timeline-dot-latest' : 'timeline-dot-past' %>" aria-hidden="true"></span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="chip chip-brand">v<%= log.version %></span>
+                                <%- include('../partials/shared/changelog-type', { type: log.type }) %>
+                            </div>
+                            <p class="mt-1.5 text-xs text-slate-400"><%= formatDate(log.date) %></p>
+                            <h3 class="mt-1 text-sm font-semibold text-slate-900"><%= log.title %></h3>
+                            <div class="<%= markdownClass('mt-2') %>">
+                                <%- markdown(log.content) %>
+                            </div>
+                        </li>
+                    <% }) %>
+                </ol>
+            <% } else { %>
+                <p class="card-empty">The first changelog for this project has not been published yet.</p>
+            <% } %>
+        </div>
+    </aside>
+
+    <% if (moreProjects.length > 0) { %>
+        <section class="self-start lg:col-span-2" aria-labelledby="more-projects">
+            <h2 id="more-projects" class="section-title mb-4">More projects</h2>
+            <div class="more-projects-grid">
+                <% moreProjects.forEach(project => { %>
+                    <%- include('../partials/public/project-card', { project, pinned: false }) %>
+                <% }) %>
+            </div>
+        </section>
+    <% } %>
+</div>
+
+<%- include('../partials/shared/lightbox') %>
+<%- include('../partials/public/footer') %>

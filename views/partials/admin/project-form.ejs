@@ -1,0 +1,31 @@
+<% const editing = Boolean(project); %>
+<form action="<%= editing ? adminPaths.editProject(project.id) : adminPaths.addProject %>" method="POST" class="card-body">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% if (from) { %><input type="hidden" name="from" value="<%= from %>"><% } %>
+    <label for="name" class="field-label">Project name</label>
+    <input type="text" id="name" name="name" class="input" value="<%= form.name %>" required>
+    <label for="categoryId" class="field-label mt-4">Category</label>
+    <select id="categoryId" name="categoryId" class="select">
+        <option value="">No category</option>
+        <% categories.forEach(category => { %>
+            <option value="<%= category.id %>"<%= category.id === form.categoryId ? ' selected' : '' %>><%= category.name %></option>
+        <% }) %>
+    </select>
+    <label class="check-label mt-4">
+        <input type="checkbox" name="featured" value="1" aria-describedby="featured-hint"<%= form.featured ? ' checked' : '' %>> Featured
+    </label>
+    <p class="help" id="featured-hint">Pinned at the top of the project list and its category page.</p>
+    <% if (editing) { %>
+        <p class="help">The public address is <%= publicPaths.project(project.slug) %>. Renaming the project changes it.</p>
+    <% } %>
+    <div class="act-row">
+        <% if (editing) { %>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+        <% } else { %>
+            <button type="submit" class="btn btn-primary">
+                <%- icon('fa-solid fa-plus') %> Add project
+            </button>
+        <% } %>
+        <a href="<%= from || adminPaths.projects %>" class="btn btn-quiet">Cancel</a>
+    </div>
+</form>

@@ -1,0 +1,17 @@
+<% const [heroShot, ...moreShots] = screenshots; %>
+<% if (heroShot) { %>
+    <div class="border-b border-slate-200 p-3 sm:p-4">
+        <a href="<%= heroShot %>" class="screenshot-thumbnail thumb">
+            <img src="<%= heroShot %>" alt="<%= title %> screenshot 1" class="aspect-16/10 w-full object-cover">
+        </a>
+        <% if (moreShots.length > 0) { %>
+            <div class="shot-strip">
+                <% moreShots.forEach((screenshot, index) => { %>
+                    <a href="<%= screenshot %>" class="screenshot-thumbnail thumb shot-strip-item">
+                        <img src="<%= screenshot %>" alt="<%= title %> screenshot <%= index + 2 %>" class="aspect-16/10 w-full object-cover" loading="lazy">
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+<% } %>

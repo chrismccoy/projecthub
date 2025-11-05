@@ -1,0 +1,12 @@
+<%- include('../partials/admin/header', { headTitle: 'Edit category', headSubtitle: category.name, headCrumb: { href: adminPaths.categories, label: 'All categories' }, activeNav: 'categories' }) %>
+
+<%- include('../partials/shared/notice', { kind: 'error', message: error, noticeClass: 'max-w-2xl' }) %>
+
+<div class="card max-w-2xl">
+    <div class="card-head">
+        <%- icon('fa-solid fa-pen', 'text-brand-500') %> Category details
+    </div>
+    <%- include('../partials/admin/category-form', { category, form }) %>
+</div>
+
+<%- include('../partials/admin/footer') %>

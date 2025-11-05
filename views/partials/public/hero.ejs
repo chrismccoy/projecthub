@@ -1,0 +1,15 @@
+<section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="pub-band-inner relative py-10 sm:py-14">
+        <h1 class="hero-title"><%= heading %></h1>
+        <p class="hero-lead mt-2"><%= subtitle %></p>
+        <% if (jump && jump.count > 0) { %>
+            <a href="#projects" class="btn btn-inverse mt-6" data-action="jump">
+                <%- icon(jump.icon) %>
+                <%= jump.count %> <%= plural(jump.count, jump.singular, jump.plural) %><% if (jump.suffix) { %> <%= jump.suffix %><% } %>
+                <%- icon('fa-solid fa-arrow-down', 'text-xs') %>
+            </a>
+            <script src="/js/jump.js" defer></script>
+        <% } %>
+    </div>
+</section>

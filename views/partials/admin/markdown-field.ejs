@@ -1,0 +1,11 @@
+<div data-role="markdown-field" data-url="<%= adminPaths.preview %>">
+    <div class="field-label-row mb-1.5">
+        <label for="<%= id %>" class="field-label mb-0!"><%= label %></label>
+        <div class="inline-flex gap-1" role="group" aria-label="Editor view">
+            <button type="button" class="md-tab" data-action="show-write" aria-pressed="true">Write</button>
+            <button type="button" class="md-tab" data-action="show-preview" aria-pressed="false">Preview</button>
+        </div>
+    </div>
+    <textarea id="<%= id %>" name="<%= name %>" rows="<%= rows %>" class="textarea" data-role="content"><%= value %></textarea>
+    <div class="prose prose-sm hidden markdown-preview" data-role="markdown-preview" aria-live="polite"></div>
+</div>

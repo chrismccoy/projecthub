@@ -1,0 +1,20 @@
+@layer vendor, theme, base, components, utilities;
+
+@import url("/vendor/fontawesome/css/all.min.css") layer(vendor);
+@import "tailwindcss" source(none);
+
+@import "./css/theme.css";
+@import "./css/base.css";
+@import "./css/utilities.css";
+@import "./css/components/shared.css";
+@import "./css/components/admin.css";
+@import "./css/components/search.css";
+@import "./css/components/public.css";
+
+@source "../views";
+@source "../public/js";
+@source "../utils";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant hover (&:hover);

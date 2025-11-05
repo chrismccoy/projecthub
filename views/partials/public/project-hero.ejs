@@ -1,0 +1,41 @@
+<section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="pub-band-inner relative py-6 sm:py-10">
+        <a href="<%= publicPaths.home() %>" class="chip chip-hero chip-hero-link">
+            <%- icon('fa-solid fa-arrow-left') %> All projects
+        </a>
+        <div class="project-hero-bar mt-3">
+            <div class="min-w-0">
+                <h1 class="hero-title"><%= project.name %></h1>
+                <% if (latest || category || project.featured) { %>
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                        <% if (project.featured) { %>
+                            <%- include('../shared/featured-badge', { variant: 'hero', href: null }) %>
+                        <% } %>
+                        <% if (category) { %>
+                            <a href="<%= publicPaths.home({ category: category.slug }) %>" class="chip chip-hero chip-hero-link"><%= category.name %></a>
+                        <% } %>
+                        <% if (latest) { %>
+                            <span class="chip chip-hero"><%- icon('fa-solid fa-code-branch') %> v<%= latest.version %></span>
+                            <span class="chip chip-hero"><%- icon('fa-regular fa-calendar') %> Updated <%= formatDate(latest.date) %></span>
+                        <% } %>
+                    </div>
+                <% } %>
+            </div>
+            <% if (feature && (feature.projectLink || feature.purchaseLink)) { %>
+                <div class="pub-actions">
+                    <% if (feature.projectLink) { %>
+                        <a href="<%= feature.projectLink %>" target="_blank" rel="noopener" class="btn btn-hero-ghost">
+                            <%- icon('fa-solid fa-arrow-up-right-from-square') %> Project link
+                        </a>
+                    <% } %>
+                    <% if (feature.purchaseLink) { %>
+                        <a href="<%= feature.purchaseLink %>" target="_blank" rel="noopener" class="btn btn-inverse">
+                            <%- icon('fa-solid fa-cart-shopping') %> Purchase now
+                        </a>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>

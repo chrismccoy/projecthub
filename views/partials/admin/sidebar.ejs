@@ -1,0 +1,41 @@
+<% const navItems = adminNav(locals.navProject); %>
+<% const navLink = (active) => active ? 'sidebar-link-active' : 'sidebar-link-idle'; %>
+<% const navIcon = (active) => active ? 'text-white' : 'text-slate-400'; %>
+<aside class="admin-sidebar">
+    <a href="<%= adminPaths.projects %>" class="sidebar-brand">
+        <span class="sidebar-mark">
+            <%- icon('fa-solid fa-' + site.logoIcon) %>
+        </span>
+        <span class="text-base font-semibold text-white"><%= site.appName %></span>
+    </a>
+
+    <nav class="sidebar-nav">
+        <% let navGroup = 'Main'; %>
+        <p class="nav-group">Main</p>
+        <% navItems.forEach(item => { %>
+            <% if (item.group && item.group !== navGroup) { navGroup = item.group; %>
+                <p class="nav-group truncate"><%= navGroup %></p>
+            <% } %>
+            <a href="<%= item.href %>"<%- locals.activeNav === item.key ? ' aria-current="page"' : '' %> class="sidebar-link <%= navLink(locals.activeNav === item.key) %>">
+                <span class="w-4 text-center text-[13px] <%= navIcon(locals.activeNav === item.key) %>"><%- icon(item.icon) %></span>
+                <span><%= item.label %></span>
+            </a>
+        <% }) %>
+        <% if (locals.navProject && navProject.slug) { %>
+            <a href="<%= publicPaths.project(navProject.slug) %>" target="_blank" rel="noopener" class="sidebar-link <%= navLink(false) %>">
+                <span class="w-4 text-center text-[13px] text-slate-400"><%- icon('fa-solid fa-arrow-up-right-from-square') %></span>
+                <span>Public page</span>
+            </a>
+        <% } %>
+    </nav>
+
+    <div class="border-t border-white/5 p-3">
+        <form action="<%= adminPaths.logout %>" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="sidebar-link sidebar-link-idle w-full text-sm">
+                <span class="w-4 text-center text-[13px] text-slate-400"><%- icon('fa-solid fa-right-from-bracket') %></span>
+                <span>Log out</span>
+            </button>
+        </form>
+    </div>
+</aside>

@@ -1,0 +1,6 @@
+<a href="<%= href %>" class="brand-link<%= locals.brandClass ? ' ' + brandClass : '' %>" title="<%= site.appName %>">
+    <span class="brand-mark<%= locals.hideMarkOnPhone ? ' hidden sm:grid' : '' %>">
+        <%- icon('fa-solid fa-' + site.logoIcon) %>
+    </span>
+    <span class="truncate"><%= site.appName %></span>
+</a>

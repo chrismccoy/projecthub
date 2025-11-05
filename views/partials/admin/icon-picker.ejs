@@ -1,0 +1,19 @@
+<fieldset<% if (locals.pickerClass) { %> class="<%= pickerClass %>"<% } %><% if (locals.helpId) { %> aria-describedby="<%= helpId %>"<% } %>>
+    <legend class="field-label"><%= legend %></legend>
+    <div class="icon-grid" data-icon-picker>
+        <% if (locals.defaultLabel) { %>
+            <label class="icon-tile icon-tile-wide" title="<%= defaultLabel %>" data-keep>
+                <input type="radio" name="<%= name %>" value="" class="sr-only"<%= selectedIcon === '' ? ' checked' : '' %>>
+                <span><%= defaultLabel %></span>
+            </label>
+        <% } %>
+        <% icons.forEach(option => { %>
+            <label class="icon-tile" title="<%= option.label %>" data-search="<%= (option.label + ' ' + option.name).toLowerCase() %>">
+                <input type="radio" name="<%= name %>" value="<%= option.name %>" class="sr-only"<%= option.name === selectedIcon ? ' checked' : '' %>>
+                <%- icon('fa-solid fa-' + option.name) %>
+                <span class="sr-only"><%= option.label %></span>
+            </label>
+        <% }) %>
+    </div>
+    <p<% if (locals.helpId) { %> id="<%= helpId %>"<% } %> class="help"><%= hint %></p>
+</fieldset>

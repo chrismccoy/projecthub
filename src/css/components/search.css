@@ -1,0 +1,117 @@
+@layer components {
+  .search-trigger {
+    @apply focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-200 text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-700 sm:w-auto sm:justify-start sm:px-3;
+  }
+  .search-kbd {
+    @apply rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] text-slate-500;
+  }
+  .search-dialog {
+    @apply fixed inset-x-0 mx-auto mb-0 mt-[10vh] w-[calc(100%-1.5rem)] max-w-xl overflow-hidden rounded-lg border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl motion-safe:open:animate-search-in;
+  }
+  .search-form {
+    @apply flex items-center gap-3 border-b border-slate-200 px-4 py-3;
+  }
+  .search-input {
+    @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-0;
+  }
+  .search-esc {
+    @apply shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-slate-100;
+  }
+  .search-body {
+    @apply max-h-[60vh] overflow-y-auto p-2;
+  }
+  .search-heading {
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .search-recent-head {
+    @apply flex items-center justify-between px-2 py-1;
+  }
+  .search-link-btn {
+    @apply rounded-md px-2 py-1 text-xs font-medium text-brand-700 hover:bg-slate-100;
+  }
+  .search-recent-list {
+    @apply flex flex-col;
+  }
+  .search-hint {
+    @apply px-3 py-6 text-center text-sm text-slate-500;
+  }
+  .search-foot {
+    @apply flex flex-col gap-2 border-t border-slate-200 bg-slate-50 px-3 py-2 sm:flex-row sm:items-center sm:justify-between;
+  }
+  .search-foot-actions {
+    @apply flex flex-wrap items-center gap-1;
+  }
+  .search-foot-btn {
+    @apply inline-flex min-h-[36px] items-center gap-2 rounded-md px-2 text-sm font-medium text-slate-600 hover:bg-slate-200 hover:text-slate-900;
+  }
+  .search-keys {
+    @apply hidden text-xs text-slate-500 sm:block;
+  }
+  .search-group {
+    @apply flex flex-col pb-1;
+  }
+  .search-group-title {
+    @apply px-2 pb-1 pt-2;
+  }
+  .search-option {
+    @apply flex min-w-0 items-center gap-2 rounded-md px-2 py-2 text-sm text-slate-700 hover:bg-slate-100;
+  }
+  .search-option-name {
+    @apply min-w-0 flex-1 truncate font-medium text-slate-900;
+  }
+  .search-label {
+    @apply inline-flex min-w-0 max-w-[45%] shrink items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium;
+  }
+  .search-label-text,
+  .search-recent-text {
+    @apply truncate;
+  }
+  .search-cat-icon {
+    @apply grid h-7 w-7 shrink-0 place-items-center rounded-md text-xs;
+  }
+  .search-count {
+    @apply shrink-0 text-xs text-slate-500;
+  }
+  .search-see-all {
+    @apply mt-1 font-medium text-brand-700;
+  }
+  .search-message {
+    @apply flex flex-col items-center gap-2 px-3 py-6 text-center text-sm text-slate-500;
+  }
+  .search-message-link {
+    @apply rounded-md px-2 py-1 font-medium text-brand-700 hover:bg-slate-100;
+  }
+  .search-recent-item {
+    @apply flex items-center rounded-md hover:bg-slate-100;
+  }
+  .search-recent-btn {
+    @apply focus-ring flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-2 text-left text-sm text-slate-700;
+  }
+  .search-recent-icon {
+    @apply text-xs text-slate-400;
+  }
+  .search-recent-remove {
+    @apply focus-ring grid h-8 w-8 shrink-0 place-items-center rounded-md text-slate-400 hover:bg-slate-200 hover:text-slate-700;
+  }
+  .results-heading {
+    @apply text-sm font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .search-field {
+    @apply min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:border-brand-600 focus:outline-hidden focus:ring-2 focus:ring-brand-600;
+  }
+  .search-submit {
+    @apply shrink-0 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700;
+  }
+}
+
+@layer utilities {
+  .search-dialog::backdrop {
+    @apply bg-slate-900/40;
+  }
+  .search-dialog[open] {
+    @apply flex flex-col;
+  }
+  .search-option[aria-selected='true'] {
+    @apply bg-indigo-50 text-brand-700 ring-1 ring-inset ring-brand-500;
+  }
+}

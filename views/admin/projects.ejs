@@ -1,0 +1,64 @@
+<%- include('../partials/admin/header', { headTitle: 'Projects', headSubtitle: 'Add projects, then write their feature list and changelog.', headCount: { value: allTotal, label: plural(allTotal, 'project') }, activeNav: 'projects' }) %>
+
+<section id="projects-section" class="space-y-6">
+    <%- include('../partials/shared/filter-chips', { label: 'Filter projects', items: featuredFilterChips }) %>
+    <div class="card" data-role="reorder-root" data-order-url="<%= featuredOnly ? adminPaths.featuredOrder : adminPaths.projectOrder %>" data-save-url="<%= featuredOnly ? adminPaths.reorderFeatured : adminPaths.reorderProjects %>" data-csrf="<%= csrfToken %>">
+        <div class="card-head">
+            <%- icon('fa-solid fa-folder-open', 'text-brand-500') %> <span class="min-w-0 flex-1">Your projects</span>
+            <% if (pagination.total > 0) { %>
+                <button type="button" data-action="toggle-reorder" class="btn btn-sm btn-quiet shrink-0" hidden><%- icon('fa-solid fa-sort') %> <span data-role="reorder-label">Reorder</span></button>
+            <% } %>
+        </div>
+        <p data-role="reorder-status" aria-live="polite" class="reorder-status"></p>
+        <div data-role="reorder-panel" hidden></div>
+        <div class="overflow-x-auto" data-role="project-table">
+            <% if (featuredOnly && pagination.total === 0) { %>
+            <p class="card-empty">No featured projects yet. Tick Featured on a project to pin it.</p>
+            <% } else { %>
+            <table class="data-table data-table-stack">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th class="hidden md:table-cell">Category</th>
+                        <th class="hidden md:table-cell">Address</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (projects.length === 0) { %>
+                        <tr>
+                            <td class="card-empty" colspan="4">No projects yet. <a href="<%= adminPaths.newProject %>" class="font-medium text-brand-600 hover:underline">Add your first project</a>.</td>
+                        </tr>
+                    <% } %>
+                    <% projects.forEach(project => { %>
+                        <% const publicPath = publicPaths.project(project.slug); %>
+                        <tr class="project-row">
+                            <td class="font-medium text-slate-900"><%= project.name %><% if (project.featured) { %> <%- include('../partials/shared/featured-badge', { variant: null, href: null }) %><% } %><span class="cell-meta mt-0.5 md:hidden"><%= publicPath %><% if (project.category) { %> · <%= project.category.name %><% } %></span></td>
+                            <td class="hidden md:table-cell"><%= project.category ? project.category.name : '' %></td>
+                            <td class="hidden md:table-cell"><span class="chip"><%= publicPath %></span></td>
+                            <td class="row-actions-cell">
+                                <div class="row-actions default-actions">
+                                    <a href="<%= adminPaths.features(project.id) %>" class="btn btn-sm btn-quiet row-action-half"><%- icon('fa-solid fa-list-check') %> Features</a>
+                                    <a href="<%= adminPaths.changelogs(project.id) %>" class="btn btn-sm btn-quiet row-action-half"><%- icon('fa-solid fa-clock-rotate-left') %> Changelog</a>
+                                    <a href="<%= publicPath %>" target="_blank" rel="noopener" class="btn btn-sm btn-quiet row-action-third">View</a>
+                                    <a href="<%= adminPaths.editProject(project.id, { from: featuredOnly ? currentPath : null }) %>" class="btn btn-sm btn-primary row-action-third">Edit</a>
+                                    <button type="button" data-action="ask-delete" class="btn btn-sm btn-danger row-action-third">Delete</button>
+                                </div>
+                                <%- include('../partials/admin/delete-confirm', { action: adminPaths.deleteProject(project.id), itemName: project.name, from: featuredOnly ? currentPath : null }) %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+            <% } %>
+        </div>
+        <% if (pagination.total > 0) { %>
+            <div data-role="project-footer" class="list-footer">
+                <p>Showing <%= pagination.from %> to <%= pagination.to %> of <%= pagination.total %></p>
+                <%- include('../partials/shared/pager', { pagination, pathFor }) %>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<%- include('../partials/admin/footer') %>

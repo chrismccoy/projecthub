@@ -1,0 +1,7 @@
+<label for="<%= field.key %>" class="field-label"><%= field.label %></label>
+<% if (field.kind === 'number') { %>
+    <input type="number" id="<%= field.key %>" name="<%= field.key %>" class="input" value="<%= field.value %>" placeholder="<%= field.placeholder %>" min="<%= field.min %>" max="<%= field.max %>" step="1" inputmode="numeric" aria-describedby="<%= field.key %>-hint">
+<% } else { %>
+    <input type="text" id="<%= field.key %>" name="<%= field.key %>" class="input" value="<%= field.value %>" placeholder="<%= field.placeholder %>" maxlength="<%= field.max %>" aria-describedby="<%= field.key %>-hint">
+<% } %>
+<p id="<%= field.key %>-hint" class="help wrap-break-word"><%= field.hint %></p>

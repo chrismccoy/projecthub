@@ -1,0 +1,17 @@
+<%- include('../partials/public/header', { navActive: null }) %>
+
+<h1 class="text-2xl font-semibold tracking-tight text-slate-900">Search</h1>
+<form action="<%= publicPaths.search() %>" method="get" role="search" class="mt-4 flex gap-2">
+    <input type="search" name="q" value="<%= q %>" maxlength="<%= maxQueryLength %>" autocomplete="off" aria-label="Search projects and categories" placeholder="Search projects and categories" class="search-field">
+    <button type="submit" class="search-submit">Search</button>
+</form>
+
+<% if (!hasQuery) { %>
+    <p class="mt-6 text-sm text-slate-500">Search projects and categories</p>
+<% } else if (projects.length === 0 && categories.length === 0) { %>
+    <p class="mt-6 text-base text-slate-600">No projects or categories match '<%= q %>'</p>
+<% } else { %>
+    <%- include('../partials/public/search-results', { projects, categories, total, projectLimit }) %>
+<% } %>
+
+<%- include('../partials/public/footer') %>

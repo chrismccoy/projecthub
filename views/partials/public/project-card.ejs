@@ -1,0 +1,32 @@
+<article class="project-card project-card-linked">
+    <% if (locals.pinned) { %>
+        <span class="project-card-badge"><%- include('../shared/featured-badge', { variant: null, href: publicPaths.featured() }) %></span>
+    <% } %>
+    <a href="<%= publicPaths.project(project.slug) %>" class="project-card-hit block shrink-0" tabindex="-1" aria-hidden="true">
+    <% if (project.cover) { %>
+        <img src="<%= project.cover %>" alt="" class="project-card-cover" loading="lazy">
+    <% } else { %>
+        <span class="project-card-cover project-card-initial <%= projectTint(project.slug) %>" aria-hidden="true"><%= projectInitial(project.name) %></span>
+    <% } %>
+    </a>
+    <% if (project.category && site.cardCategoryPosition === 'top-left') { %>
+        <a href="<%= publicPaths.home({ category: project.category.slug }) %>" class="project-card-category-corner"><%- icon('fa-regular fa-folder', 'text-[11px]') %><span class="truncate"><%= project.category.name %></span></a>
+    <% } %>
+    <span class="project-card-body">
+        <a href="<%= publicPaths.project(project.slug) %>" class="project-card-link project-card-hit project-card-name<%= locals.pinned ? ' project-card-name-pinned' : '' %>"><%= project.name %></a>
+        <% if (project.category) { %>
+            <a href="<%= publicPaths.home({ category: project.category.slug }) %>" class="project-card-category<%= site.cardCategoryPosition === 'top-left' ? ' project-card-category-phone' : '' %> relative z-10 mt-1"><%- icon('fa-regular fa-folder', 'text-[11px]') %><span class="truncate"><%= project.category.name %></span></a>
+        <% } %>
+        <% if (project.latestVersion) { %>
+            <span class="project-card-meta">
+                <span class="inline-flex items-center gap-1.5"><%- icon('fa-solid fa-code-branch', 'text-[11px] text-slate-400') %> v<%= project.latestVersion %></span>
+                <span class="inline-flex items-center gap-1.5"><%- icon('fa-regular fa-calendar', 'text-[11px] text-slate-400') %> <%= formatDate(project.latestDate, 'short') %></span>
+            </span>
+        <% } %>
+    </span>
+    <a href="<%= publicPaths.project(project.slug) %>" class="project-card-more project-card-hit" tabindex="-1" aria-hidden="true">
+        <%- icon('fa-regular fa-eye', 'text-xs') %>
+        <span class="hidden sm:inline">View project</span>
+        <%- icon('fa-solid fa-chevron-right', 'project-card-chevron') %>
+    </a>
+</article>

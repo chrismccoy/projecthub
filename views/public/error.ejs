@@ -1,0 +1,5 @@
+<%- include('../partials/public/header') %>
+
+<%- include('../partials/shared/status-panel', { panelIcon: 'fa-solid fa-triangle-exclamation', panelTone: 'danger', panelHeading: locals.title || 'Server Error', panelMessage: locals.message || 'Sorry, something went wrong on our end.', panelStack: locals.stack || null, panelLink: { href: publicPaths.home(), icon: 'fa-solid fa-arrow-left', label: 'Go to the home page' } }) %>
+
+<%- include('../partials/public/footer') %>

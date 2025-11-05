@@ -1,0 +1,8 @@
+<div class="row-confirm confirm-actions hidden">
+    <form action="<%= action %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% if (from) { %><input type="hidden" name="from" value="<%= from %>"><% } %>
+        <button type="submit" class="btn btn-sm btn-danger" aria-label="Yes, delete <%= itemName %>">Yes, delete</button>
+    </form>
+    <button type="button" data-action="cancel-delete" class="btn btn-sm btn-quiet">Cancel</button>
+</div>

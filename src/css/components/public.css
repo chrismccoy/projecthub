@@ -1,0 +1,209 @@
+@layer components {
+  .pub-header-sticky {
+    @apply sticky top-0 z-10 border-b border-slate-200 bg-white;
+  }
+  .pub-header {
+    @apply border-b border-slate-200 bg-white/80 backdrop-blur-xs;
+  }
+  .pub-bar {
+    @apply mx-auto flex h-14 max-w-page items-center gap-2 px-4 sm:gap-3 sm:px-5;
+  }
+  .pub-nav {
+    @apply ml-auto flex shrink-0 items-center gap-0.5;
+  }
+  .pub-nav-link {
+    @apply inline-flex min-h-[40px] items-center rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 sm:px-3;
+  }
+  .update-list {
+    @apply flex flex-col gap-3 sm:gap-4;
+  }
+  .update-entry {
+    @apply card p-4 sm:p-5;
+  }
+  .pub-main {
+    @apply mx-auto max-w-page px-4 pb-12 pt-5 sm:px-5 sm:pb-14 sm:pt-8;
+  }
+  .pub-foot {
+    @apply mx-auto flex max-w-page items-center justify-center gap-2 px-5 pb-10 text-2xs text-slate-400;
+  }
+  .pub-band-inner {
+    @apply mx-auto w-full max-w-page px-4 sm:px-5;
+  }
+  .hero {
+    @apply relative overflow-hidden bg-linear-to-br/srgb from-brand-600 via-brand-700 to-indigo-950;
+  }
+  .hero-glow {
+    @apply pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-indigo-300/30 blur-3xl sm:h-112 sm:w-md;
+  }
+  .project-layout {
+    @apply grid grid-cols-1 gap-5 sm:gap-7 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:gap-9;
+  }
+  .chip-hero-link {
+    @apply py-1 transition hover:bg-white/25;
+  }
+  .btn-hero-ghost {
+    @apply border-white/30 bg-white/10 text-white hover:bg-white/20;
+  }
+  .btn-inverse {
+    @apply bg-white text-brand-700 shadow-xs hover:bg-indigo-50;
+  }
+  .shot-strip {
+    @apply mt-2 flex snap-x gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pb-0;
+  }
+  .shot-strip-item {
+    @apply w-36 shrink-0 snap-start sm:w-auto;
+  }
+  .timeline {
+    @apply relative my-4 ml-6 mr-4 border-l border-slate-200;
+  }
+  .timeline-item {
+    @apply relative pb-6 pl-5 last:pb-1;
+  }
+  .timeline-dot {
+    @apply absolute left-[-7px] top-1.5 h-3.5 w-3.5 rounded-full border-2;
+  }
+  .timeline-dot-latest {
+    @apply ring-4;
+  }
+  .timeline-dot-past {
+    @apply bg-white!;
+  }
+  .pub-actions {
+    @apply grid grid-cols-1 gap-2 sm:flex sm:flex-wrap;
+  }
+  .project-grid {
+    @apply grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3;
+  }
+  .project-card {
+    @apply card relative flex items-center gap-3.5 overflow-hidden p-3 transition hover:border-brand-500 hover:shadow-md sm:flex-col sm:items-stretch sm:gap-0 sm:p-0;
+  }
+  .project-card-linked {
+    @apply hover:border-slate-200 hover:shadow-xs;
+  }
+  .project-card-link {
+    @apply focus-ring rounded-xs;
+  }
+  .project-card-badge {
+    @apply absolute right-2 top-2 z-10 flex;
+  }
+  .project-card-category {
+    @apply focus-ring inline-flex max-w-full items-center gap-1.5 rounded-xs text-2xs text-slate-500 transition hover:text-brand-600 hover:underline focus-visible:ring-offset-2;
+  }
+  .project-card-category-phone {
+    @apply sm:hidden;
+  }
+  .project-card-category-corner {
+    @apply focus-ring absolute left-2 top-2 z-10 hidden max-w-[55%] items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-2xs text-slate-600 shadow-md ring-1 ring-inset ring-slate-200 transition hover:bg-slate-50 hover:text-brand-600 sm:inline-flex;
+  }
+  .project-card-cover {
+    @apply block h-14 w-14 shrink-0 rounded-lg object-cover sm:aspect-16/10 sm:h-auto sm:w-full sm:rounded-none sm:border-b sm:border-slate-200;
+  }
+  .project-card-initial {
+    @apply grid place-items-center text-xl font-semibold sm:text-4xl;
+  }
+  .project-card-body {
+    @apply min-w-0 flex-1 sm:px-5 sm:pt-4;
+  }
+  .project-card-meta {
+    @apply mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-slate-500;
+  }
+  .category-card-cover {
+    @apply grid place-items-center text-[1.75rem] sm:text-[3.5rem];
+  }
+  .category-card-desc {
+    @apply mt-1 line-clamp-2 text-[13px] text-slate-500;
+  }
+  .category-card-count {
+    @apply mt-1 flex items-baseline gap-1.5 sm:mt-2;
+  }
+  .category-card-number {
+    @apply text-[1.75rem] font-bold leading-none tabular-nums text-slate-900;
+  }
+  .category-card-unit {
+    @apply text-xs text-slate-500;
+  }
+  .project-card-more {
+    @apply grid size-9 shrink-0 place-items-center rounded-full bg-indigo-50 text-brand-600 transition-colors sm:mx-5 sm:mb-5 sm:mt-3 sm:inline-flex sm:size-auto sm:gap-1.5 sm:self-start sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-[13px] sm:font-medium;
+    @variant max-[360px] {
+      @apply inline-flex size-auto rounded-none bg-transparent text-[13px] font-medium text-slate-400;
+    }
+  }
+  .category-card-more {
+    @apply inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-slate-400 group-hover:text-brand-600 sm:px-5 sm:pb-5 sm:pt-3 sm:text-brand-600;
+  }
+  .site-body {
+    @apply flex min-h-full flex-col bg-slate-100 text-slate-800;
+  }
+  .hero-title {
+    @apply text-3xl font-semibold tracking-tight text-white sm:text-4xl;
+  }
+  .hero-lead {
+    @apply max-w-xl text-base text-indigo-100 sm:text-lg;
+  }
+  .project-hero-bar {
+    @apply flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between;
+  }
+  .category-card-name {
+    @apply block truncate text-base font-semibold text-slate-900 group-hover:text-brand-600;
+  }
+  .category-card-chevron {
+    @apply hidden text-xs transition group-hover:translate-x-0.5 sm:inline;
+  }
+  .project-card-name {
+    @apply block truncate text-base font-semibold text-slate-900;
+  }
+  .project-card-name-pinned {
+    @apply pr-24 sm:pr-0;
+  }
+  .project-card-chevron {
+    @apply hidden text-xs transition sm:inline;
+  }
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-slate-900;
+  }
+  .more-projects-grid {
+    @apply grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4;
+  }
+  .timeline-dot-green {
+    @apply border-green-500 bg-green-500 ring-green-100;
+  }
+  .timeline-dot-indigo {
+    @apply border-indigo-500 bg-indigo-500 ring-indigo-100;
+  }
+  .timeline-dot-amber {
+    @apply border-amber-500 bg-amber-500 ring-amber-100;
+  }
+  .timeline-dot-slate {
+    @apply border-slate-400 bg-slate-400 ring-slate-100;
+  }
+}
+
+@layer utilities {
+  .pub-nav-link[aria-current='page'] {
+    @apply bg-brand-600 text-white hover:bg-brand-600 hover:text-white;
+  }
+  .chip-hero i {
+    @apply text-indigo-200;
+  }
+  .pub-actions .btn {
+    @apply py-2.5 sm:py-1.5;
+  }
+  .project-card-linked:has(.project-card-hit:hover) {
+    @apply border-brand-500 shadow-md;
+  }
+  .project-card-linked:has(.project-card-hit:hover) .project-card-link {
+    @apply text-brand-600;
+  }
+  .project-card-linked:has(.project-card-hit:hover) .project-card-more {
+    @apply bg-brand-600 text-white;
+    @variant max-[360px] {
+      @apply bg-transparent text-brand-600;
+    }
+  }
+  .project-card-linked:has(.project-card-hit:hover) .project-card-chevron {
+    @apply translate-x-0.5;
+  }
+  .project-card-badge .badge-featured {
+    @apply shadow-md ring-1 ring-inset ring-amber-300/60;
+  }
+}

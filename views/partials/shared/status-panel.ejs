@@ -1,0 +1,24 @@
+<% const toneClasses = { brand: 'bg-indigo-50 text-brand-600', danger: 'bg-red-50 text-red-600' }; -%>
+<div class="centre">
+    <div class="panel text-center<%= panelStack ? ' max-w-2xl' : '' %>">
+        <span class="icon-circle <%= toneClasses[panelTone] %>">
+            <%- icon(panelIcon) %>
+        </span>
+        <div class="panel-head <%= panelStack || panelLink ? '' : 'mb-0 ' %>mt-4">
+            <h1 class="text-lg font-semibold tracking-tight text-slate-900"><%= panelHeading %></h1>
+            <p class="mt-1 text-[13px] text-slate-500"><%= panelMessage %></p>
+        </div>
+
+        <% if (panelStack) { %>
+            <div class="notice notice-error text-left">
+                <pre class="whitespace-pre-wrap wrap-break-word font-mono text-xs"><%= panelStack %></pre>
+            </div>
+        <% } %>
+
+        <% if (panelLink) { %>
+            <a href="<%= panelLink.href %>" class="btn btn-primary w-full">
+                <%- icon(panelLink.icon) %> <%= panelLink.label %>
+            </a>
+        <% } %>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<nav class="filter-chips" aria-label="<%= label %>">
+    <% items.forEach(item => { %>
+        <a href="<%= item.href %>" class="filter-chip<%= item.active ? ' filter-chip-active' : '' %>"<% if (item.active) { %> aria-current="true"<% } %>><% if (item.icon) { %><%- icon(item.icon, 'mr-1.5 text-xs') %><% } %><%= item.label %></a>
+    <% }) %>
+</nav>

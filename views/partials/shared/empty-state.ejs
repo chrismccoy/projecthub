@@ -1,0 +1,11 @@
+<div class="empty">
+    <% if (iconName) { %>
+        <span class="icon-circle bg-slate-100 text-slate-400">
+            <%- icon(iconName) %>
+        </span>
+    <% } %>
+    <% if (heading) { %>
+        <h3 class="<%= iconName ? 'mt-4 ' : '' %>text-base font-semibold text-slate-900"><%= heading %></h3>
+    <% } %>
+    <p class="<%= heading || !iconName ? 'mt-1' : 'mt-4' %> text-sm text-slate-500"><%= text %></p>
+</div>

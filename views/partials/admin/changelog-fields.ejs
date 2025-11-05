@@ -1,0 +1,34 @@
+<% const editing = Boolean(projects); %>
+<div class="grid grid-cols-1 gap-4 <%= editing ? 'md:grid-cols-2' : 'sm:grid-cols-2' %>">
+    <% if (editing) { %>
+        <div>
+            <label for="projectId" class="field-label">Project</label>
+            <select id="projectId" name="projectId" required class="select">
+                <% projects.forEach(project => { %>
+                    <option value="<%= project.id %>" <%= values.projectId === project.id ? 'selected' : '' %>><%= project.name %></option>
+                <% }) %>
+            </select>
+        </div>
+    <% } %>
+    <div>
+        <label for="version" class="field-label">Version</label>
+        <input type="text" id="version" name="version" class="input" value="<%= values.version %>" placeholder="1.2.0" required>
+    </div>
+    <div>
+        <label for="type" class="field-label">Type</label>
+        <select id="type" name="type" required class="select">
+            <% Object.keys(changelogTypes).forEach(typeName => { %>
+                <option <%= values.type === typeName ? 'selected' : '' %>><%= typeName %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div<% if (!editing) { %> class="sm:col-span-2"<% } %>>
+        <label for="date" class="field-label">Date</label>
+        <input type="date" id="date" name="date" class="input" value="<%= values.date %>" required>
+    </div>
+</div>
+<div>
+    <label for="title" class="field-label">Title</label>
+    <input type="text" id="title" name="title" class="input" value="<%= values.title %>" required>
+</div>
+<%- include('markdown-field', { id: 'content', name: 'content', value: values.content, rows: 6, label: 'Content (Markdown)' }) %>

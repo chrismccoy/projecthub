@@ -1,0 +1,12 @@
+<%- include('../partials/admin/header', { headTitle: 'New project', headSubtitle: 'Give it a name and, if you like, a category.', headCrumb: { href: adminPaths.projects, label: 'Projects' }, activeNav: 'projects' }) %>
+
+<%- include('../partials/shared/notice', { kind: 'error', message: error, noticeClass: 'max-w-2xl' }) %>
+
+<div class="card max-w-2xl">
+    <div class="card-head">
+        <%- icon('fa-solid fa-plus', 'text-brand-500') %> Add a new project
+    </div>
+    <%- include('../partials/admin/project-form', { project: null, form, categories, from: null }) %>
+</div>
+
+<%- include('../partials/admin/footer') %>

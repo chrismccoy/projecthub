@@ -1,0 +1,30 @@
+<%- include('../partials/public/header', { navActive: 'updates', heroPartial: 'hero', heroData: { heading: 'Latest updates', subtitle: 'Every release across all projects, newest first.', jump: null } }) %>
+
+<% if (categoryChips.length > 0) { %>
+    <%- include('../partials/shared/filter-chips', { label: 'Filter by category', items: categoryChips }) %>
+<% } %>
+<%- include('../partials/shared/filter-chips', { label: 'Filter by type', items: typeChips }) %>
+
+<% if (entries.length > 0) { %>
+    <ol class="update-list">
+        <% entries.forEach(entry => { %>
+            <li class="update-entry">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <a href="<%= publicPaths.project(entry.project.slug) %>" class="text-sm font-semibold text-brand-600 hover:underline"><%= entry.project.name %></a>
+                    <span class="chip chip-brand">v<%= entry.version %></span>
+                    <%- include('../partials/shared/changelog-type', { type: entry.type }) %>
+                    <span class="text-xs text-slate-400"><%= formatDate(entry.date) %></span>
+                </div>
+                <h2 class="mt-1.5 text-base font-semibold text-slate-900"><%= entry.title %></h2>
+                <div class="<%= markdownClass('mt-2') %>">
+                    <%- markdown(entry.content) %>
+                </div>
+            </li>
+        <% }) %>
+    </ol>
+    <%- include('../partials/shared/pager', { pagination, pathFor: (n) => publicPaths.updates({ category: activeSlug, type: activeType, page: n }) }) %>
+<% } else { %>
+    <%- include('../partials/shared/empty-state', { iconName: 'fa-solid fa-box-open', heading: null, text: 'No updates match these filters.' }) %>
+<% } %>
+
+<%- include('../partials/public/footer') %>

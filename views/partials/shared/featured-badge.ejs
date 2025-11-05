@@ -1,0 +1,5 @@
+<% const heroBadge = variant === 'hero'; -%>
+<% const linked = Boolean(href); -%>
+<% const badgeTag = linked ? 'a' : 'span'; -%>
+<% const badgeClass = ['badge-featured', heroBadge ? 'badge-featured-hero' : '', linked ? 'badge-featured-link relative z-10' : ''].filter(Boolean).join(' '); -%>
+<<%= badgeTag %><% if (linked) { %> href="<%= href %>"<% } %> class="<%= badgeClass %>"<% if (linked) { %> aria-label="Featured projects"<% } %>><%- icon('fa-solid fa-thumbtack', 'text-[10px]') %> Featured</<%= badgeTag %>>

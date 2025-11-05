@@ -1,0 +1,33 @@
+<dialog id="search-palette" class="search-dialog" aria-label="Search" data-json-url="<%= publicPaths.searchJson() %>" data-term-url="<%= publicPaths.randomTerm() %>" data-search-url="<%= publicPaths.search() %>">
+    <form method="get" action="<%= publicPaths.search() %>" role="search" aria-label="Search" class="search-form">
+        <%- icon('fa-solid fa-magnifying-glass', 'text-slate-400') %>
+        <input id="search-input" name="q" type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" maxlength="<%= maxQueryLength %>" placeholder="Search projects and categories" aria-label="Search projects and categories" class="search-input">
+        <button type="button" data-search-close aria-label="Close search (Esc)" class="search-esc">Esc</button>
+    </form>
+    <div class="search-body">
+        <div id="search-results" role="listbox" aria-label="Results"></div>
+        <div data-search-message class="search-message" hidden></div>
+        <div data-search-recent hidden>
+            <div class="search-recent-head">
+                <h2 class="search-heading">Recent searches</h2>
+                <button type="button" data-search-clear class="search-link-btn">Clear</button>
+            </div>
+            <ul role="list" aria-label="Recent searches" class="search-recent-list"></ul>
+        </div>
+        <p data-search-hint class="search-hint">Search projects and categories</p>
+        <p data-search-status role="status" class="sr-only"></p>
+    </div>
+    <div class="search-foot">
+        <div class="search-foot-actions">
+            <button type="button" data-search-random class="search-foot-btn">
+                <%- icon('fa-solid fa-shuffle') %>
+                Random search
+            </button>
+            <a href="<%= publicPaths.random() %>" data-search-dice class="search-foot-btn">
+                <%- icon('fa-solid fa-dice') %>
+                Random project
+            </a>
+        </div>
+        <p class="search-keys">↑↓ move ↵ open esc close</p>
+    </div>
+</dialog>
