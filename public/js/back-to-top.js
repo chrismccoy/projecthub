@@ -6,13 +6,16 @@
   ];
   const MAX_THRESHOLD = 600;
   window.backToTopLinks = TOP_LINKS;
-  const button = document.querySelector('.back-to-top');
+  const button = document.querySelector(".back-to-top");
   if (!button) return;
   let queued = false;
 
   const update = () => {
     queued = false;
-    button.classList.toggle('is-visible', window.scrollY > Math.min(window.innerHeight, MAX_THRESHOLD));
+    button.classList.toggle(
+      "is-visible",
+      window.scrollY > Math.min(window.innerHeight, MAX_THRESHOLD),
+    );
   };
 
   const schedule = () => {
@@ -31,10 +34,12 @@
   };
 
   button.hidden = false;
-  window.addEventListener('scroll', schedule, { passive: true });
-  button.addEventListener('click', () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  window.addEventListener("scroll", schedule, { passive: true });
+  button.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     focusTop();
   });
   update();

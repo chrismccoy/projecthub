@@ -1,5 +1,5 @@
 const ipv4Bytes = (text) => {
-  const parts = text.split('.');
+  const parts = text.split(".");
   if (parts.length !== 4) return null;
 
   const out = new Uint8Array(4);
@@ -14,15 +14,15 @@ const ipv4Bytes = (text) => {
 };
 
 const readGroups = (part, allowIpv4) => {
-  if (part === '') return [];
+  if (part === "") return [];
 
-  const chunks = part.split(':');
+  const chunks = part.split(":");
   const groups = [];
 
   for (let i = 0; i < chunks.length; i += 1) {
     const chunk = chunks[i];
 
-    if (chunk.includes('.')) {
+    if (chunk.includes(".")) {
       if (!allowIpv4 || i !== chunks.length - 1) return null;
       const four = ipv4Bytes(chunk);
       if (!four) return null;
@@ -38,9 +38,9 @@ const readGroups = (part, allowIpv4) => {
 };
 
 const ipv6Bytes = (text) => {
-  if (!text.includes(':')) return null;
+  if (!text.includes(":")) return null;
 
-  const halves = text.split('::');
+  const halves = text.split("::");
   if (halves.length > 2) return null;
 
   const head = readGroups(halves[0], halves.length === 1);
@@ -65,7 +65,7 @@ const ipv6Bytes = (text) => {
 };
 
 const toBytes = (text) => {
-  const value = String(text ?? '').trim();
+  const value = String(text ?? "").trim();
   if (!value) return null;
   return ipv4Bytes(value) ?? ipv6Bytes(value);
 };
@@ -80,8 +80,8 @@ const mask = (bytes, bits) => {
 };
 
 const parseEntry = (text) => {
-  const value = String(text ?? '').trim();
-  const slash = value.indexOf('/');
+  const value = String(text ?? "").trim();
+  const slash = value.indexOf("/");
 
   if (slash === -1) {
     const bytes = toBytes(value);
@@ -90,13 +90,14 @@ const parseEntry = (text) => {
   }
 
   const bytes = toBytes(value.slice(0, slash));
-  if (!bytes) throw new Error(`"${value}" is not an address and a prefix length`);
+  if (!bytes)
+    throw new Error(`"${value}" is not an address and a prefix length`);
 
   const prefix = value.slice(slash + 1);
   const bits = Number(prefix);
   if (!/^\d+$/.test(prefix) || bits > bytes.length * 8) {
     throw new Error(
-      `"${value}" has a prefix length that is not a whole number of bits between 0 and ${bytes.length * 8}`
+      `"${value}" has a prefix length that is not a whole number of bits between 0 and ${bytes.length * 8}`,
     );
   }
 
@@ -111,7 +112,9 @@ const isMappedIpv4 = ({ bytes, bits }) =>
   bytes[11] === 0xff;
 
 const asIpv4 = (entry) =>
-  isMappedIpv4(entry) ? { bytes: entry.bytes.slice(12), bits: entry.bits - 96 } : entry;
+  isMappedIpv4(entry)
+    ? { bytes: entry.bytes.slice(12), bits: entry.bits - 96 }
+    : entry;
 
 const inRange = (entry, bytes) => {
   if (!bytes || bytes.length !== entry.bytes.length) return false;
@@ -129,8 +132,10 @@ const inRange = (entry, bytes) => {
 };
 
 const normalizeIp = (value) => {
-  const text = String(value ?? '').trim().toLowerCase();
-  return text.startsWith('::ffff:') ? text.slice(7) : text;
+  const text = String(value ?? "")
+    .trim()
+    .toLowerCase();
+  return text.startsWith("::ffff:") ? text.slice(7) : text;
 };
 
 const matchesAny = (entries, ip) => {
@@ -143,8 +148,10 @@ const parseAllowedIps = (raw) => {
   if (!raw) return [];
 
   return raw
-    .split(',')
-    .map((entry) => (entry.includes('/') ? entry.trim().toLowerCase() : normalizeIp(entry)))
+    .split(",")
+    .map((entry) =>
+      entry.includes("/") ? entry.trim().toLowerCase() : normalizeIp(entry),
+    )
     .filter(Boolean)
     .map((entry) => {
       try {

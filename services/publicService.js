@@ -1,10 +1,13 @@
-const projectService = require('./projectService');
-const featureService = require('./featureService');
-const changelogService = require('./changelogService');
-const categoryService = require('./categoryService');
-const { pageOf } = require('../utils/pagination');
-const { CHANGELOG_TYPE_NAMES, typeFromSlug } = require('../utils/changelogTypes');
-const { publicPaths } = require('../utils/publicPaths');
+const projectService = require("./projectService");
+const featureService = require("./featureService");
+const changelogService = require("./changelogService");
+const categoryService = require("./categoryService");
+const { pageOf } = require("../utils/pagination");
+const {
+  CHANGELOG_TYPE_NAMES,
+  typeFromSlug,
+} = require("../utils/changelogTypes");
+const { publicPaths } = require("../utils/publicPaths");
 
 const resolveCategory = (slug) => {
   if (!slug) return { found: true, category: null };
@@ -16,13 +19,20 @@ const getHomePageData = ({ categorySlug, page = 1, perPage }) => {
   const { found, category: activeCategory } = resolveCategory(categorySlug);
   if (!found) return null;
   const result = pageOf(
-    (range) => projectService.getPublishedProjectsPage({ categoryId: activeCategory ? activeCategory.id : null, ...range }),
+    (range) =>
+      projectService.getPublishedProjectsPage({
+        categoryId: activeCategory ? activeCategory.id : null,
+        ...range,
+      }),
     page,
-    perPage
+    perPage,
   );
   if (!result) return null;
   const { items: projects, featured, publishedTotal, pagination } = result;
-  const titleParts = [activeCategory && activeCategory.name, page > 1 && `Page ${page}`].filter(Boolean);
+  const titleParts = [
+    activeCategory && activeCategory.name,
+    page > 1 && `Page ${page}`,
+  ].filter(Boolean);
   return {
     projects,
     featured,
@@ -30,18 +40,26 @@ const getHomePageData = ({ categorySlug, page = 1, perPage }) => {
     categories: categoryService.getCategoriesWithProjects(),
     activeCategory,
     pagination,
-    title: titleParts.length ? titleParts.join(' · ') : undefined,
-    canonicalPath: publicPaths.home({ category: activeCategory && activeCategory.slug, page }),
+    title: titleParts.length ? titleParts.join(" · ") : undefined,
+    canonicalPath: publicPaths.home({
+      category: activeCategory && activeCategory.slug,
+      page,
+    }),
   };
 };
 
 const getFeaturedPageData = ({ page = 1, perPage }) => {
-  const result = pageOf((range) => projectService.getPublishedProjectsPage({ ...range, featuredOnly: true }), page, perPage);
+  const result = pageOf(
+    (range) =>
+      projectService.getPublishedProjectsPage({ ...range, featuredOnly: true }),
+    page,
+    perPage,
+  );
   if (!result) return null;
   return {
     projects: result.items,
     pagination: result.pagination,
-    title: page > 1 ? `Featured · Page ${page}` : 'Featured',
+    title: page > 1 ? `Featured · Page ${page}` : "Featured",
     canonicalPath: publicPaths.featured({ page }),
   };
 };
@@ -53,15 +71,24 @@ const getUpdatesPageData = ({ categorySlug, typeSlug, page = 1, perPage }) => {
   if (typeSlug && !activeType) return null;
   const result = pageOf(
     (range) =>
-      changelogService.getUpdatesPage({ categoryId: activeCategory ? activeCategory.id : null, type: activeType, ...range }),
+      changelogService.getUpdatesPage({
+        categoryId: activeCategory ? activeCategory.id : null,
+        type: activeType,
+        ...range,
+      }),
     page,
-    perPage
+    perPage,
   );
   if (!result) return null;
   const { items: entries, pagination } = result;
-  const title = ['Latest updates', activeCategory && activeCategory.name, activeType, page > 1 && `Page ${page}`]
+  const title = [
+    "Latest updates",
+    activeCategory && activeCategory.name,
+    activeType,
+    page > 1 && `Page ${page}`,
+  ]
     .filter(Boolean)
-    .join(' · ');
+    .join(" · ");
   return {
     entries,
     categories: categoryService.getCategoriesWithChangelogs(),
@@ -83,17 +110,22 @@ const getProjectPageData = (slug, moreProjectsCount = 0) => {
   if (!project) return null;
   return {
     project,
-    category: project.categoryId ? categoryService.getCategoryById(project.categoryId) : null,
+    category: project.categoryId
+      ? categoryService.getCategoryById(project.categoryId)
+      : null,
     feature: featureService.getFeatureByProjectId(project.id),
     changelogs: changelogService.getChangelogsByProjectId(project.id),
-    moreProjects: moreProjectsCount > 0 ? projectService.getRandomProjects(project.id, moreProjectsCount) : [],
+    moreProjects:
+      moreProjectsCount > 0
+        ? projectService.getRandomProjects(project.id, moreProjectsCount)
+        : [],
     title: project.name,
   };
 };
 
 const getCategoriesPageData = () => ({
   categories: categoryService.getPublicCategories(),
-  title: 'Categories',
+  title: "Categories",
   canonicalPath: publicPaths.categories(),
 });
 

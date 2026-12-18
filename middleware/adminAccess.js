@@ -1,10 +1,10 @@
-const { adminAllowList } = require('./adminAllowList');
-const noStore = require('./noStore');
-const { wantsJson } = require('../utils/wantsJson');
+const { adminAllowList } = require("./adminAllowList");
+const noStore = require("./noStore");
+const { wantsJson } = require("../utils/wantsJson");
 
 const refuseAdmin = (req, res) => {
-  if (wantsJson(req)) return res.json({ error: 'Forbidden' });
-  return res.render('admin/forbidden');
+  if (wantsJson(req)) return res.json({ error: "Forbidden" });
+  return res.render("admin/forbidden");
 };
 
 const refuseEveryone = (req, res) => {
@@ -13,6 +13,8 @@ const refuseEveryone = (req, res) => {
 };
 
 const createAdminGuard = (adminAccess) =>
-  adminAccess.problem ? refuseEveryone : adminAllowList(adminAccess.entries, { refuse: refuseAdmin });
+  adminAccess.problem
+    ? refuseEveryone
+    : adminAllowList(adminAccess.entries, { refuse: refuseAdmin });
 
 module.exports = { createAdminGuard };

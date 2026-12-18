@@ -12,7 +12,8 @@ const orNotFound = (value, message) => {
 
 const FORM_ERROR_STATUSES = [400, 409];
 
-const isFormError = (err) => Boolean(err) && FORM_ERROR_STATUSES.includes(err.statusCode);
+const isFormError = (err) =>
+  Boolean(err) && FORM_ERROR_STATUSES.includes(err.statusCode);
 
 const tryForm = (action, onFormError) => {
   try {

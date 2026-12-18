@@ -1,12 +1,15 @@
-const searchService = require('../../services/searchService');
-const { publicPaths } = require('../../utils/publicPaths');
-const { categoryColorClasses } = require('../../utils/categoryIcons');
+const searchService = require("../../services/searchService");
+const { publicPaths } = require("../../utils/publicPaths");
+const { categoryColorClasses } = require("../../utils/categoryIcons");
 
 const PALETTE_PROJECTS = 8;
 const PALETTE_CATEGORIES = 5;
 const PAGE_PROJECTS = 50;
 
-const cleanQuery = (value) => (typeof value === 'string' ? value.trim().slice(0, searchService.MAX_QUERY_LENGTH) : '');
+const cleanQuery = (value) =>
+  typeof value === "string"
+    ? value.trim().slice(0, searchService.MAX_QUERY_LENGTH)
+    : "";
 
 const queryOf = (req) => cleanQuery(req.query.q);
 
@@ -24,12 +27,19 @@ const projectLink = (project) => ({
   category: project.category ? categoryLink(project.category) : null,
 });
 
-const categoryResult = (category) => ({ ...categoryLink(category), count: category.count });
+const categoryResult = (category) => ({
+  ...categoryLink(category),
+  count: category.count,
+});
 
 const searchJson = (req, res) => {
   const q = queryOf(req);
-  const { items: projects } = searchService.searchProjects(q, { limit: PALETTE_PROJECTS });
-  const { items: categories } = searchService.searchCategories(q, { limit: PALETTE_CATEGORIES });
+  const { items: projects } = searchService.searchProjects(q, {
+    limit: PALETTE_PROJECTS,
+  });
+  const { items: categories } = searchService.searchCategories(q, {
+    limit: PALETTE_CATEGORIES,
+  });
   res.json({
     projects: projects.map(projectLink),
     categories: categories.map(categoryResult),
@@ -50,8 +60,8 @@ const showSearchPage = (req, res) => {
     return res.redirect(301, publicPaths.search(queryOf(req)));
   }
   const q = cleanQuery(req.params.term);
-  res.render('public/search', {
-    title: q ? `Search: ${q}` : 'Search',
+  res.render("public/search", {
+    title: q ? `Search: ${q}` : "Search",
     noindex: true,
     navActive: null,
     q,

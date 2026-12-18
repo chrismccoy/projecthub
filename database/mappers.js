@@ -1,17 +1,23 @@
-const { isCategoryIcon, isCategoryColor, DEFAULT_ICON, DEFAULT_COLOR } = require('../utils/categoryIcons');
+const {
+  isCategoryIcon,
+  isCategoryColor,
+  DEFAULT_ICON,
+  DEFAULT_COLOR,
+} = require("../utils/categoryIcons");
 
 const INSERT_PROJECT =
-  'INSERT INTO projects (id, name, slug, position, category_id, featured) ' +
-  'VALUES (@id, @name, @slug, @position, @category_id, @featured)';
-const INSERT_CATEGORY = 'INSERT INTO categories (id, name, slug, icon, description, color) VALUES (@id, @name, @slug, @icon, @description, @color)';
+  "INSERT INTO projects (id, name, slug, position, category_id, featured) " +
+  "VALUES (@id, @name, @slug, @position, @category_id, @featured)";
+const INSERT_CATEGORY =
+  "INSERT INTO categories (id, name, slug, icon, description, color) VALUES (@id, @name, @slug, @icon, @description, @color)";
 const INSERT_FEATURE =
-  'INSERT INTO features (id, project_id, title, content, screenshots, video_url, project_link, purchase_link) ' +
-  'VALUES (@id, @project_id, @title, @content, @screenshots, @video_url, @project_link, @purchase_link)';
+  "INSERT INTO features (id, project_id, title, content, screenshots, video_url, project_link, purchase_link) " +
+  "VALUES (@id, @project_id, @title, @content, @screenshots, @video_url, @project_link, @purchase_link)";
 const INSERT_CHANGELOG =
-  'INSERT INTO changelogs (id, project_id, version, type, date, title, content) ' +
-  'VALUES (@id, @project_id, @version, @type, @date, @title, @content)';
+  "INSERT INTO changelogs (id, project_id, version, type, date, title, content) " +
+  "VALUES (@id, @project_id, @version, @type, @date, @title, @content)";
 
-const changelogOrder = (prefix = '') =>
+const changelogOrder = (prefix = "") =>
   `(${prefix}date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]') DESC, ${prefix}date DESC, ${prefix}rowid`;
 
 const CHANGELOG_ORDER = changelogOrder();
@@ -23,7 +29,13 @@ const parseScreenshots = (text) => {
 
 const toProject = (row) =>
   row
-    ? { id: row.id, name: row.name, slug: row.slug, categoryId: row.category_id ?? null, featured: row.featured === 1 }
+    ? {
+        id: row.id,
+        name: row.name,
+        slug: row.slug,
+        categoryId: row.category_id ?? null,
+        featured: row.featured === 1,
+      }
     : null;
 
 const toCategory = (row) =>
@@ -79,7 +91,7 @@ const categoryParams = (category) => ({
   name: category.name,
   slug: category.slug,
   icon: category.icon ?? DEFAULT_ICON,
-  description: category.description ?? '',
+  description: category.description ?? "",
   color: category.color ?? DEFAULT_COLOR,
 });
 
@@ -87,7 +99,7 @@ const featureParams = (feature) => ({
   id: feature.id,
   project_id: feature.projectId,
   title: feature.title,
-  content: feature.content ?? '',
+  content: feature.content ?? "",
   screenshots: JSON.stringify(feature.screenshots ?? []),
   video_url: feature.videoUrl ?? null,
   project_link: feature.projectLink ?? null,
@@ -101,7 +113,7 @@ const changelogParams = (log) => ({
   type: log.type,
   date: log.date,
   title: log.title,
-  content: log.content ?? '',
+  content: log.content ?? "",
 });
 
 module.exports = {

@@ -1,29 +1,31 @@
-const fs = require('fs/promises');
-const path = require('path');
-const { uploadPaths } = require('./paths');
-const { isLocalVideoFile } = require('./urlUtils');
+const fs = require("fs/promises");
+const path = require("path");
+const { uploadPaths } = require("./paths");
+const { isLocalVideoFile } = require("./urlUtils");
 
 const IMAGE_TYPES = Object.freeze({
-  'image/png': '.png',
-  'image/jpeg': '.jpg',
-  'image/gif': '.gif',
-  'image/webp': '.webp',
+  "image/png": ".png",
+  "image/jpeg": ".jpg",
+  "image/gif": ".gif",
+  "image/webp": ".webp",
 });
 
 const VIDEO_TYPES = Object.freeze({
-  'video/mp4': '.mp4',
-  'video/webm': '.webm',
-  'video/ogg': '.ogv',
+  "video/mp4": ".mp4",
+  "video/webm": ".webm",
+  "video/ogg": ".ogv",
 });
 
-const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const PNG_SIGNATURE = Buffer.from([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+]);
 
 const startsWith = (buffer, bytes, offset = 0) =>
   buffer.length >= offset + bytes.length &&
   bytes.every((byte, i) => buffer[offset + i] === byte);
 
 const hasValidSignature = async (filePath, mimetype) => {
-  const handle = await fs.open(filePath, 'r');
+  const handle = await fs.open(filePath, "r");
   let header;
   try {
     const buffer = Buffer.alloc(16);
@@ -33,22 +35,28 @@ const hasValidSignature = async (filePath, mimetype) => {
     await handle.close();
   }
 
-  const ascii = (text) => [...Buffer.from(text, 'ascii')];
+  const ascii = (text) => [...Buffer.from(text, "ascii")];
   switch (mimetype) {
-    case 'image/png':
+    case "image/png":
       return startsWith(header, PNG_SIGNATURE);
-    case 'image/jpeg':
+    case "image/jpeg":
       return startsWith(header, [0xff, 0xd8, 0xff]);
-    case 'image/gif':
-      return startsWith(header, ascii('GIF87a')) || startsWith(header, ascii('GIF89a'));
-    case 'image/webp':
-      return startsWith(header, ascii('RIFF')) && startsWith(header, ascii('WEBP'), 8);
-    case 'video/mp4':
-      return startsWith(header, ascii('ftyp'), 4);
-    case 'video/webm':
+    case "image/gif":
+      return (
+        startsWith(header, ascii("GIF87a")) ||
+        startsWith(header, ascii("GIF89a"))
+      );
+    case "image/webp":
+      return (
+        startsWith(header, ascii("RIFF")) &&
+        startsWith(header, ascii("WEBP"), 8)
+      );
+    case "video/mp4":
+      return startsWith(header, ascii("ftyp"), 4);
+    case "video/webm":
       return startsWith(header, [0x1a, 0x45, 0xdf, 0xa3]);
-    case 'video/ogg':
-      return startsWith(header, ascii('OggS'));
+    case "video/ogg":
+      return startsWith(header, ascii("OggS"));
     default:
       return false;
   }
@@ -58,14 +66,14 @@ const unlinkIfPresent = async (filePath) => {
   try {
     await fs.unlink(filePath);
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code !== "ENOENT") throw error;
   }
 };
 
 const deleteFromDir = async (dir, filePath) => {
-  if (typeof filePath !== 'string') return;
+  if (typeof filePath !== "string") return;
   const filename = path.basename(filePath);
-  if (!filename || filename === '.' || filename === '..') return;
+  if (!filename || filename === "." || filename === "..") return;
 
   const fullPath = path.join(dir, filename);
   if (path.dirname(fullPath) !== dir) return;
@@ -80,8 +88,10 @@ const deleteMediaQuietly = async ({ screenshots = [], videos = [] }) => {
     ...videos.map((filePath) => deleteFromDir(videosDir, filePath)),
   ]);
   results
-    .filter((r) => r.status === 'rejected')
-    .forEach((r) => console.error('Leftover media file could not be deleted:', r.reason));
+    .filter((r) => r.status === "rejected")
+    .forEach((r) =>
+      console.error("Leftover media file could not be deleted:", r.reason),
+    );
 };
 
 const featureMedia = (features) => ({
@@ -96,9 +106,9 @@ const cleanupUploadedFiles = async (files) => {
   await Promise.all(
     saved.map((file) =>
       unlinkIfPresent(file.path).catch((err) => {
-        console.error('Failed to delete uploaded file:', file.path, err);
-      })
-    )
+        console.error("Failed to delete uploaded file:", file.path, err);
+      }),
+    ),
   );
 };
 

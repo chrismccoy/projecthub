@@ -1,8 +1,10 @@
 (() => {
-  const LOAD_FAILED_TEXT = 'Could not load the projects. Try again.';
-  const HINT_TEXT = 'Drag a project by its handle, or focus the handle and press Alt with the Up or Down arrow.';
-  const SAVED_TEXT = 'Order saved';
-  const FAILED_TEXT = 'Could not save the order. Reload the page and try again.';
+  const LOAD_FAILED_TEXT = "Could not load the projects. Try again.";
+  const HINT_TEXT =
+    "Drag a project by its handle, or focus the handle and press Alt with the Up or Down arrow.";
+  const SAVED_TEXT = "Order saved";
+  const FAILED_TEXT =
+    "Could not save the order. Reload the page and try again.";
   const EDGE_ZONE = 48;
   const SCROLL_STEP = 12;
   const SETTLE_MS = 150;
@@ -24,7 +26,7 @@
     const showStatus = (text) => {
       if (!status) return;
       clearTimeout(statusTimer);
-      status.textContent = '';
+      status.textContent = "";
       if (text) {
         statusTimer = setTimeout(() => {
           status.textContent = text;
@@ -33,16 +35,24 @@
     };
 
     const restore = (order) => {
-      const rows = new Map(Array.from(list.children).map((row) => [row.dataset.id, row]));
+      const rows = new Map(
+        Array.from(list.children).map((row) => [row.dataset.id, row]),
+      );
       order.forEach((id) => list.insertBefore(rows.get(id), null));
     };
 
     const post = async (order) => {
       try {
         const response = await fetch(saveUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-          body: new URLSearchParams({ _csrf: csrf, order: order.join(',') }).toString(),
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
+          body: new URLSearchParams({
+            _csrf: csrf,
+            order: order.join(","),
+          }).toString(),
         });
         if (!response.ok) return false;
         const data = await response.json();
@@ -66,7 +76,7 @@
       while (pending) {
         pending = false;
         const order = rowIds();
-        if (order.join(',') === saved.join(',')) continue;
+        if (order.join(",") === saved.join(",")) continue;
         const ok = await post(order);
         if (ok) {
           saved = order;
@@ -86,19 +96,23 @@
       saving = false;
     };
 
-    const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const flash = (row) => {
-      row.classList.remove('reorder-flash');
+      row.classList.remove("reorder-flash");
       void row.offsetWidth;
-      row.classList.add('reorder-flash');
+      row.classList.add("reorder-flash");
     };
 
     const moveByKey = (row, handle, step) => {
       const rows = Array.from(list.children);
       const target = rows[rows.indexOf(row) + step];
       if (!target) return;
-      list.insertBefore(row, step > 0 ? rows[rows.indexOf(target) + 1] || null : target);
+      list.insertBefore(
+        row,
+        step > 0 ? rows[rows.indexOf(target) + 1] || null : target,
+      );
       flash(row);
       handle.focus();
       save();
@@ -115,20 +129,22 @@
         return;
       }
       const top = listTop();
-      const first = new Map(items.map((item) => [item, item.getBoundingClientRect().top - top]));
+      const first = new Map(
+        items.map((item) => [item, item.getBoundingClientRect().top - top]),
+      );
       move();
       const shifted = items.filter((item) => {
         const delta = first.get(item) - item.offsetTop;
         if (Math.abs(delta) < MIN_SHIFT_PX) return false;
-        item.style.transition = 'none';
+        item.style.transition = "none";
         item.style.transform = `translateY(${delta}px)`;
         return true;
       });
       if (shifted.length === 0) return;
       list.getBoundingClientRect();
       shifted.forEach((item) => {
-        item.style.transition = '';
-        item.style.transform = '';
+        item.style.transition = "";
+        item.style.transform = "";
       });
     };
 
@@ -139,12 +155,24 @@
     };
 
     const follow = () => {
-      const { row, placeholder, pointerY, startY, startTop, startOffset, height } = active;
+      const {
+        row,
+        placeholder,
+        pointerY,
+        startY,
+        startTop,
+        startOffset,
+        height,
+      } = active;
       const shift = pointerY - startY + startTop - listTop();
       row.style.transform = lift(shift);
       const centre = startOffset + shift + height / 2;
-      const siblings = Array.from(list.children).filter((child) => child !== row && child !== placeholder);
-      const before = siblings.find((child) => child.offsetTop + child.offsetHeight / 2 > centre);
+      const siblings = Array.from(list.children).filter(
+        (child) => child !== row && child !== placeholder,
+      );
+      const before = siblings.find(
+        (child) => child.offsetTop + child.offsetHeight / 2 > centre,
+      );
       movePlaceholder(active, before || null);
     };
 
@@ -171,7 +199,7 @@
 
     const onMove = (event) => {
       if (!active || event.pointerId !== active.pointerId) return;
-      if (event.pointerType === 'mouse' && event.buttons === 0) {
+      if (event.pointerType === "mouse" && event.buttons === 0) {
         stopDrag(null, true);
         return;
       }
@@ -182,10 +210,10 @@
     const onCancel = (event) => stopDrag(event, true);
     const onAbort = () => stopDrag(null, true);
     const onVisibility = () => {
-      if (document.visibilityState === 'hidden') stopDrag(null, true);
+      if (document.visibilityState === "hidden") stopDrag(null, true);
     };
     const onKey = (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== "Escape") return;
       event.preventDefault();
       stopDrag(null, true);
     };
@@ -200,9 +228,11 @@
         const byId = new Map(
           Array.from(list.children)
             .filter((child) => child !== row)
-            .map((child) => [child.dataset.id, child])
+            .map((child) => [child.dataset.id, child]),
         );
-        const nextId = startOrder.slice(startOrder.indexOf(id) + 1).find((other) => byId.has(other));
+        const nextId = startOrder
+          .slice(startOrder.indexOf(id) + 1)
+          .find((other) => byId.has(other));
         movePlaceholder(drag, nextId ? byId.get(nextId) : null);
       }
       const done = () => {
@@ -210,35 +240,35 @@
         settling = null;
         list.insertBefore(row, placeholder);
         placeholder.remove();
-        row.classList.remove('reorder-dragging', 'reorder-settling');
-        list.classList.remove('reorder-list-dragging');
+        row.classList.remove("reorder-dragging", "reorder-settling");
+        list.classList.remove("reorder-list-dragging");
         Array.from(list.children).forEach((child) => {
-          child.style.transition = '';
-          child.style.transform = '';
+          child.style.transition = "";
+          child.style.transform = "";
         });
-        row.style.top = '';
+        row.style.top = "";
         if (cancelled) restore(startOrder);
-        else if (rowIds().join(',') !== startOrder.join(',')) save();
+        else if (rowIds().join(",") !== startOrder.join(",")) save();
       };
       settling = done;
       if (reducedMotion()) {
         done();
         return;
       }
-      row.classList.add('reorder-settling');
+      row.classList.add("reorder-settling");
       row.style.transform = `translateY(${placeholder.offsetTop - startOffset}px) scale(1)`;
       setTimeout(done, SETTLE_MS);
     };
 
     const listen = (on) => {
-      const method = on ? 'addEventListener' : 'removeEventListener';
-      document[method]('pointermove', onMove);
-      document[method]('pointerup', onUp);
-      document[method]('pointercancel', onCancel);
-      document[method]('keydown', onKey);
-      document[method]('touchmove', onTouchMove, { passive: false });
-      document[method]('visibilitychange', onVisibility);
-      window[method]('blur', onAbort);
+      const method = on ? "addEventListener" : "removeEventListener";
+      document[method]("pointermove", onMove);
+      document[method]("pointerup", onUp);
+      document[method]("pointercancel", onCancel);
+      document[method]("keydown", onKey);
+      document[method]("touchmove", onTouchMove, { passive: false });
+      document[method]("visibilitychange", onVisibility);
+      window[method]("blur", onAbort);
     };
 
     function stopDrag(event, cancelled) {
@@ -250,7 +280,7 @@
       active = null;
       if (frame !== null) cancelAnimationFrame(frame);
       listen(false);
-      document.documentElement.classList.remove('reorder-grabbing');
+      document.documentElement.classList.remove("reorder-grabbing");
       if (handle.releasePointerCapture) {
         try {
           handle.releasePointerCapture(pointerId);
@@ -262,9 +292,9 @@
     const startDrag = (row, handle, event) => {
       const startOffset = row.offsetTop;
       const height = row.offsetHeight;
-      const placeholder = document.createElement('li');
-      placeholder.className = 'reorder-placeholder';
-      placeholder.setAttribute('aria-hidden', 'true');
+      const placeholder = document.createElement("li");
+      placeholder.className = "reorder-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
       placeholder.style.height = `${height}px`;
       active = {
         row,
@@ -282,17 +312,19 @@
       list.insertBefore(placeholder, row);
       row.style.top = `${startOffset}px`;
       row.style.transform = lift(0);
-      list.classList.add('reorder-list-dragging');
-      row.classList.add('reorder-dragging');
-      document.documentElement.classList.add('reorder-grabbing');
+      list.classList.add("reorder-list-dragging");
+      row.classList.add("reorder-dragging");
+      document.documentElement.classList.add("reorder-grabbing");
     };
 
     Array.from(list.children).forEach((row) => {
       const handle = row.querySelector('[data-role="drag-handle"]');
       if (!handle) return;
 
-      row.addEventListener('animationend', () => row.classList.remove('reorder-flash'));
-      handle.addEventListener('pointerdown', (event) => {
+      row.addEventListener("animationend", () =>
+        row.classList.remove("reorder-flash"),
+      );
+      handle.addEventListener("pointerdown", (event) => {
         if (active) return;
         if (event.button !== undefined && event.button !== 0) return;
         finishSettle();
@@ -301,13 +333,13 @@
         listen(true);
         event.preventDefault();
       });
-      handle.addEventListener('keydown', (event) => {
+      handle.addEventListener("keydown", (event) => {
         if (!event.altKey) return;
-        if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
         event.preventDefault();
         if (active) return;
         finishSettle();
-        moveByKey(row, handle, event.key === 'ArrowDown' ? 1 : -1);
+        moveByKey(row, handle, event.key === "ArrowDown" ? 1 : -1);
       });
     });
 
@@ -321,35 +353,35 @@
   };
 
   const buildRow = (project) => {
-    const row = document.createElement('li');
+    const row = document.createElement("li");
     row.dataset.id = project.id;
-    row.className = 'reorder-row';
-    const handle = document.createElement('button');
-    handle.setAttribute('type', 'button');
-    handle.setAttribute('data-role', 'drag-handle');
-    handle.setAttribute('aria-label', `Move ${project.name}`);
-    handle.className = 'reorder-handle touch-none';
-    const icon = document.createElement('i');
-    icon.className = 'fa-solid fa-grip-vertical';
-    icon.setAttribute('aria-hidden', 'true');
+    row.className = "reorder-row";
+    const handle = document.createElement("button");
+    handle.setAttribute("type", "button");
+    handle.setAttribute("data-role", "drag-handle");
+    handle.setAttribute("aria-label", `Move ${project.name}`);
+    handle.className = "reorder-handle touch-none";
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-grip-vertical";
+    icon.setAttribute("aria-hidden", "true");
     handle.appendChild(icon);
-    const name = document.createElement('span');
-    name.setAttribute('data-role', 'project-name');
-    name.className = 'reorder-name';
+    const name = document.createElement("span");
+    name.setAttribute("data-role", "project-name");
+    name.className = "reorder-name";
     name.textContent = project.name;
     row.append(handle, name);
     if (project.featured) {
-      const badge = document.createElement('span');
-      badge.className = 'badge-featured';
-      const pin = document.createElement('i');
-      pin.className = 'fa-solid fa-thumbtack text-[10px]';
-      pin.setAttribute('aria-hidden', 'true');
-      badge.append(pin, ' Featured');
+      const badge = document.createElement("span");
+      badge.className = "badge-featured";
+      const pin = document.createElement("i");
+      pin.className = "fa-solid fa-thumbtack text-[10px]";
+      pin.setAttribute("aria-hidden", "true");
+      badge.append(pin, " Featured");
       row.appendChild(badge);
     }
     if (project.category) {
-      const chip = document.createElement('span');
-      chip.className = 'chip shrink-0';
+      const chip = document.createElement("span");
+      chip.className = "chip shrink-0";
       chip.textContent = project.category;
       row.appendChild(chip);
     }
@@ -370,7 +402,9 @@
 
     const loadOrder = async () => {
       try {
-        const response = await fetch(root.dataset.orderUrl, { headers: { Accept: 'application/json' } });
+        const response = await fetch(root.dataset.orderUrl, {
+          headers: { Accept: "application/json" },
+        });
         if (!response.ok) return null;
         const data = await response.json();
         return data && Array.isArray(data.projects) ? data.projects : null;
@@ -381,7 +415,7 @@
 
     const start = async () => {
       button.disabled = true;
-      if (status) status.textContent = '';
+      if (status) status.textContent = "";
       const projects = await loadOrder();
       button.disabled = false;
       if (!projects) {
@@ -389,19 +423,23 @@
         button.focus();
         return;
       }
-      const hint = document.createElement('p');
-      hint.className = 'px-4 pt-3 text-sm text-slate-500';
+      const hint = document.createElement("p");
+      hint.className = "px-4 pt-3 text-sm text-slate-500";
       hint.textContent = HINT_TEXT;
-      const list = document.createElement('ol');
-      list.setAttribute('data-role', 'reorder-list');
-      list.className = 'reorder-list mt-3';
+      const list = document.createElement("ol");
+      list.setAttribute("data-role", "reorder-list");
+      list.className = "reorder-list mt-3";
       projects.forEach((project) => list.appendChild(buildRow(project)));
       panel.replaceChildren(hint, list);
-      controller = initReorderList(list, { status, csrf: root.dataset.csrf || '', saveUrl: root.dataset.saveUrl });
+      controller = initReorderList(list, {
+        status,
+        csrf: root.dataset.csrf || "",
+        saveUrl: root.dataset.saveUrl,
+      });
       table.hidden = true;
       if (footer) footer.hidden = true;
       panel.hidden = false;
-      label.textContent = 'Done';
+      label.textContent = "Done";
       reordering = true;
       const first = list.querySelector('[data-role="drag-handle"]');
       if (first) first.focus();
@@ -415,14 +453,16 @@
     };
 
     button.hidden = false;
-    button.addEventListener('click', () => {
+    button.addEventListener("click", () => {
       if (button.disabled) return;
       if (reordering) finish();
       else start();
     });
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-role="reorder-root"]').forEach(initReorderMode);
+  document.addEventListener("DOMContentLoaded", () => {
+    document
+      .querySelectorAll('[data-role="reorder-root"]')
+      .forEach(initReorderMode);
   });
 })();

@@ -69,11 +69,11 @@ const MIGRATIONS = [
 ];
 
 const migrate = (db) => {
-  const current = db.pragma('user_version', { simple: true });
+  const current = db.pragma("user_version", { simple: true });
   if (current > SCHEMA_VERSION) {
     throw new Error(
       `The database schema is version ${current}, but this version of Project Hub only knows up to ${SCHEMA_VERSION}. ` +
-        'Update Project Hub before opening this database.'
+        "Update Project Hub before opening this database.",
     );
   }
   for (let version = current + 1; version <= SCHEMA_VERSION; version++) {

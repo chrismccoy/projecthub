@@ -1,7 +1,10 @@
-const { resolveSettings, getSettings } = require('../services/settingsService');
+const { resolveSettings, getSettings } = require("../services/settingsService");
 
 const applySettings = (app, saved) => {
-  const { site, perPage, adminPerPage, moreProjects } = resolveSettings(app.locals.runtime.envSettings, saved);
+  const { site, perPage, adminPerPage, moreProjects } = resolveSettings(
+    app.locals.runtime.envSettings,
+    saved,
+  );
   app.locals.site = site;
   Object.assign(app.locals.runtime, { perPage, adminPerPage, moreProjects });
 };
@@ -14,7 +17,10 @@ const initSettings = (app, envSettings) => {
   try {
     refreshSettings(app);
   } catch (error) {
-    console.error('Could not read the saved settings, using the .env values:', error);
+    console.error(
+      "Could not read the saved settings, using the .env values:",
+      error,
+    );
   }
 };
 

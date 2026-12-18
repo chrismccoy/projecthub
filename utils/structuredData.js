@@ -1,23 +1,28 @@
-const { publicPaths } = require('./publicPaths');
-const { renderMarkdown, htmlToText } = require('./markdown');
-const { isoDate } = require('./dates');
+const { publicPaths } = require("./publicPaths");
+const { renderMarkdown, htmlToText } = require("./markdown");
+const { isoDate } = require("./dates");
 
 const DESCRIPTION_LIMIT = 200;
 
 const serializeJsonLd = (data) =>
   JSON.stringify(data)
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .replace(/&/g, '\\u0026')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 
 const compact = (object) =>
   Object.fromEntries(
-    Object.entries(object).filter(([, value]) => value !== undefined && value !== null && value !== '')
+    Object.entries(object).filter(
+      ([, value]) => value !== undefined && value !== null && value !== "",
+    ),
   );
 
-const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
+const graph = (nodes) => ({
+  "@context": "https://schema.org",
+  "@graph": nodes,
+});
 
 const projectItem = (origin, project, position) => ({
   position,
@@ -25,41 +30,50 @@ const projectItem = (origin, project, position) => ({
   name: project.name,
 });
 
-const absoluteUrl = (origin, url) => (/^https?:\/\//i.test(url) ? url : `${origin}${url}`);
+const absoluteUrl = (origin, url) =>
+  /^https?:\/\//i.test(url) ? url : `${origin}${url}`;
 
 const websiteNode = ({ origin, appName, subtitle }) =>
   compact({
-    '@type': 'WebSite',
-    '@id': `${origin}/#website`,
+    "@type": "WebSite",
+    "@id": `${origin}/#website`,
     name: appName,
     url: `${origin}/`,
     description: subtitle,
   });
 
 const breadcrumbNode = (items) => ({
-  '@type': 'BreadcrumbList',
+  "@type": "BreadcrumbList",
   itemListElement: items.map((item, index) => ({
-    '@type': 'ListItem',
+    "@type": "ListItem",
     position: index + 1,
     name: item.name,
     item: item.url,
   })),
 });
 
-const collectionGraph = ({ origin, appName, subtitle, pageName, canonicalPath, description, items }) => {
+const collectionGraph = ({
+  origin,
+  appName,
+  subtitle,
+  pageName,
+  canonicalPath,
+  description,
+  items,
+}) => {
   const pageUrl = `${origin}${canonicalPath}`;
   const website = websiteNode({ origin, appName, subtitle });
   const collection = compact({
-    '@type': 'CollectionPage',
-    '@id': pageUrl,
+    "@type": "CollectionPage",
+    "@id": pageUrl,
     url: pageUrl,
     name: pageName,
     description,
-    isPartOf: { '@id': website['@id'] },
+    isPartOf: { "@id": website["@id"] },
     mainEntity: {
-      '@type': 'ItemList',
+      "@type": "ItemList",
       itemListElement: items.map((item) => ({
-        '@type': 'ListItem',
+        "@type": "ListItem",
         position: item.position,
         url: item.url,
         name: item.name,
@@ -69,7 +83,17 @@ const collectionGraph = ({ origin, appName, subtitle, pageName, canonicalPath, d
   return { website, collection };
 };
 
-const listGraph = ({ origin, appName, subtitle, pageName, canonicalPath, pinned = [], projects, offset = 0, category }) => {
+const listGraph = ({
+  origin,
+  appName,
+  subtitle,
+  pageName,
+  canonicalPath,
+  pinned = [],
+  projects,
+  offset = 0,
+  category,
+}) => {
   const { website, collection } = collectionGraph({
     origin,
     appName,
@@ -78,7 +102,10 @@ const listGraph = ({ origin, appName, subtitle, pageName, canonicalPath, pinned 
     canonicalPath,
     items: [
       ...pinned.map((project, index) => ({ project, position: index + 1 })),
-      ...projects.map((project, index) => ({ project, position: pinned.length + offset + index + 1 })),
+      ...projects.map((project, index) => ({
+        project,
+        position: pinned.length + offset + index + 1,
+      })),
     ].map(({ project, position }) => projectItem(origin, project, position)),
   });
   const nodes = [website, collection];
@@ -86,14 +113,26 @@ const listGraph = ({ origin, appName, subtitle, pageName, canonicalPath, pinned 
     nodes.push(
       breadcrumbNode([
         { name: appName, url: `${origin}/` },
-        { name: category.name, url: `${origin}${publicPaths.home({ category: category.slug })}` },
-      ])
+        {
+          name: category.name,
+          url: `${origin}${publicPaths.home({ category: category.slug })}`,
+        },
+      ]),
     );
   }
   return graph(nodes);
 };
 
-const featuredGraph = ({ origin, appName, subtitle, pageName, canonicalPath, description, projects, offset = 0 }) => {
+const featuredGraph = ({
+  origin,
+  appName,
+  subtitle,
+  pageName,
+  canonicalPath,
+  description,
+  projects,
+  offset = 0,
+}) => {
   const { website, collection } = collectionGraph({
     origin,
     appName,
@@ -101,12 +140,22 @@ const featuredGraph = ({ origin, appName, subtitle, pageName, canonicalPath, des
     pageName,
     canonicalPath,
     description,
-    items: projects.map((project, index) => projectItem(origin, project, offset + index + 1)),
+    items: projects.map((project, index) =>
+      projectItem(origin, project, offset + index + 1),
+    ),
   });
   return graph([website, collection]);
 };
 
-const categoriesGraph = ({ origin, appName, subtitle, description, pageName, canonicalPath, categories }) => {
+const categoriesGraph = ({
+  origin,
+  appName,
+  subtitle,
+  description,
+  pageName,
+  canonicalPath,
+  categories,
+}) => {
   const { website, collection } = collectionGraph({
     origin,
     appName,
@@ -125,27 +174,38 @@ const categoriesGraph = ({ origin, appName, subtitle, description, pageName, can
 
 const trimAtWord = (text, limit) => {
   if (text.length <= limit) return text;
-  if (text[limit] === ' ') return text.slice(0, limit);
+  if (text[limit] === " ") return text.slice(0, limit);
   const head = text.slice(0, limit);
-  const cut = head.lastIndexOf(' ');
+  const cut = head.lastIndexOf(" ");
   return (cut > 0 ? head.slice(0, cut) : head).trim();
 };
 
 const describe = (content) => {
-  for (const paragraph of renderMarkdown(content).matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+  for (const paragraph of renderMarkdown(content).matchAll(
+    /<p>([\s\S]*?)<\/p>/g,
+  )) {
     const text = htmlToText(paragraph[1]);
     if (text) return trimAtWord(text, DESCRIPTION_LIMIT);
   }
-  return '';
+  return "";
 };
 
-const projectGraph = ({ origin, appName, project, category, feature, changelogs }) => {
+const projectGraph = ({
+  origin,
+  appName,
+  project,
+  category,
+  feature,
+  changelogs,
+}) => {
   const projectUrl = `${origin}${publicPaths.project(project.slug)}`;
   const latest = changelogs && changelogs[0];
-  const screenshots = ((feature && feature.screenshots) || []).map((shot) => absoluteUrl(origin, shot));
+  const screenshots = ((feature && feature.screenshots) || []).map((shot) =>
+    absoluteUrl(origin, shot),
+  );
   const software = compact({
-    '@type': 'SoftwareApplication',
-    '@id': `${projectUrl}#software`,
+    "@type": "SoftwareApplication",
+    "@id": `${projectUrl}#software`,
     name: project.name,
     url: projectUrl,
     softwareVersion: latest && latest.version,
@@ -156,9 +216,20 @@ const projectGraph = ({ origin, appName, project, category, feature, changelogs 
     description: feature && describe(feature.content),
   });
   const crumbs = [{ name: appName, url: `${origin}/` }];
-  if (category) crumbs.push({ name: category.name, url: `${origin}${publicPaths.home({ category: category.slug })}` });
+  if (category)
+    crumbs.push({
+      name: category.name,
+      url: `${origin}${publicPaths.home({ category: category.slug })}`,
+    });
   crumbs.push({ name: project.name, url: projectUrl });
   return graph([software, breadcrumbNode(crumbs)]);
 };
 
-module.exports = { serializeJsonLd, listGraph, categoriesGraph, featuredGraph, projectGraph, describe };
+module.exports = {
+  serializeJsonLd,
+  listGraph,
+  categoriesGraph,
+  featuredGraph,
+  projectGraph,
+  describe,
+};

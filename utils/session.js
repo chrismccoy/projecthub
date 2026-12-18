@@ -9,8 +9,8 @@ const sessionCall = (session, method) =>
     });
   });
 
-const regenerateSession = (req) => sessionCall(req.session, 'regenerate');
+const regenerateSession = (req) => sessionCall(req.session, "regenerate");
 
-const destroySession = (req) => sessionCall(req.session, 'destroy');
+const destroySession = (req) => sessionCall(req.session, "destroy");
 
 module.exports = { regenerateSession, destroySession };

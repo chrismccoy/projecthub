@@ -1,14 +1,17 @@
-const { statement } = require('../database/connection');
+const { statement } = require("../database/connection");
 
-const SLUG_FALLBACKS = Object.freeze({ projects: 'project', categories: 'category' });
+const SLUG_FALLBACKS = Object.freeze({
+  projects: "project",
+  categories: "category",
+});
 
-const slugBase = (name, fallback = 'project') =>
+const slugBase = (name, fallback = "project") =>
   String(name)
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || fallback;
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || fallback;
 
 const nextFreeSlug = (base, taken) => {
   let slug = base;
@@ -23,7 +26,7 @@ const uniqueSlug = (table, name, ownId) => {
     statement(`SELECT id, slug FROM ${table}`)
       .all()
       .filter((row) => row.id !== ownId)
-      .map((row) => row.slug)
+      .map((row) => row.slug),
   );
   return nextFreeSlug(slugBase(name, fallback), taken);
 };

@@ -1,12 +1,18 @@
-const publicService = require('../../services/publicService');
-const { renderNotFound } = require('../../utils/responses');
-const { pageParam } = require('../../utils/pagination');
-const { publicPaths, canonicalUrl } = require('../../utils/publicPaths');
-const { categoryChips, typeChips } = require('../../utils/filterChips');
-const { serializeJsonLd, listGraph, categoriesGraph, featuredGraph, projectGraph } = require('../../utils/structuredData');
+const publicService = require("../../services/publicService");
+const { renderNotFound } = require("../../utils/responses");
+const { pageParam } = require("../../utils/pagination");
+const { publicPaths, canonicalUrl } = require("../../utils/publicPaths");
+const { categoryChips, typeChips } = require("../../utils/filterChips");
+const {
+  serializeJsonLd,
+  listGraph,
+  categoriesGraph,
+  featuredGraph,
+  projectGraph,
+} = require("../../utils/structuredData");
 
 const siteBase = (req) => ({
-  origin: canonicalUrl(req, ''),
+  origin: canonicalUrl(req, ""),
   appName: req.app.locals.site.appName,
   subtitle: req.app.locals.site.homeSubtitle,
 });
@@ -30,8 +36,15 @@ const showHomePage = (req, res) => {
     req,
     res,
     (page) =>
-      publicService.getHomePageData({ categorySlug: req.params.category, page, perPage: req.app.locals.runtime.perPage }),
-    (loaded) => publicPaths.home({ category: loaded.activeCategory && loaded.activeCategory.slug })
+      publicService.getHomePageData({
+        categorySlug: req.params.category,
+        page,
+        perPage: req.app.locals.runtime.perPage,
+      }),
+    (loaded) =>
+      publicPaths.home({
+        category: loaded.activeCategory && loaded.activeCategory.slug,
+      }),
   );
   if (!data) return;
   res.locals.canonicalUrl = canonicalUrl(req, data.canonicalPath);
@@ -45,11 +58,15 @@ const showHomePage = (req, res) => {
       projects: data.projects,
       offset: data.pagination.offset,
       category: data.activeCategory,
-    })
+    }),
   );
-  res.render('public/index', {
+  res.render("public/index", {
     ...data,
-    categoryChips: categoryChips(data.categories, data.activeCategory, (category) => publicPaths.home({ category })),
+    categoryChips: categoryChips(
+      data.categories,
+      data.activeCategory,
+      (category) => publicPaths.home({ category }),
+    ),
   });
 };
 
@@ -64,18 +81,26 @@ const showUpdatesPage = (req, res) => {
         page,
         perPage: req.app.locals.runtime.perPage,
       }),
-    (loaded) => publicPaths.updates({ category: loaded.activeCategory && loaded.activeCategory.slug, type: loaded.activeType })
+    (loaded) =>
+      publicPaths.updates({
+        category: loaded.activeCategory && loaded.activeCategory.slug,
+        type: loaded.activeType,
+      }),
   );
   if (!data) return;
   res.locals.canonicalUrl = canonicalUrl(req, data.canonicalPath);
   const activeSlug = data.activeCategory && data.activeCategory.slug;
-  res.render('public/updates', {
+  res.render("public/updates", {
     ...data,
     activeSlug,
-    categoryChips: categoryChips(data.categories, data.activeCategory, (category) =>
-      publicPaths.updates({ category, type: data.activeType })
+    categoryChips: categoryChips(
+      data.categories,
+      data.activeCategory,
+      (category) => publicPaths.updates({ category, type: data.activeType }),
     ),
-    typeChips: typeChips(data.types, data.activeType, (type) => publicPaths.updates({ category: activeSlug, type })),
+    typeChips: typeChips(data.types, data.activeType, (type) =>
+      publicPaths.updates({ category: activeSlug, type }),
+    ),
   });
 };
 
@@ -90,17 +115,21 @@ const showCategoriesPage = (req, res) => {
       pageName: `${data.title} · ${base.appName}`,
       canonicalPath: data.canonicalPath,
       categories: data.categories,
-    })
+    }),
   );
-  res.render('public/categories', data);
+  res.render("public/categories", data);
 };
 
 const showFeaturedPage = (req, res) => {
   const data = loadPage(
     req,
     res,
-    (page) => publicService.getFeaturedPageData({ page, perPage: req.app.locals.runtime.perPage }),
-    () => publicPaths.featured()
+    (page) =>
+      publicService.getFeaturedPageData({
+        page,
+        perPage: req.app.locals.runtime.perPage,
+      }),
+    () => publicPaths.featured(),
   );
   if (!data) return;
   res.locals.canonicalUrl = canonicalUrl(req, data.canonicalPath);
@@ -113,18 +142,27 @@ const showFeaturedPage = (req, res) => {
       canonicalPath: data.canonicalPath,
       projects: data.projects,
       offset: data.pagination.offset,
-    })
+    }),
   );
-  res.render('public/featured', { ...data, navActive: null });
+  res.render("public/featured", { ...data, navActive: null });
 };
 
 const showProjectPage = (req, res) => {
   const { slug } = req.params;
-  const pageData = publicService.getProjectPageData(slug, req.app.locals.runtime.moreProjects);
+  const pageData = publicService.getProjectPageData(
+    slug,
+    req.app.locals.runtime.moreProjects,
+  );
   if (!pageData) {
-    return renderNotFound(res, { title: '404 - Project Not Found', message: `Project with slug '${slug}' was not found.` });
+    return renderNotFound(res, {
+      title: "404 - Project Not Found",
+      message: `Project with slug '${slug}' was not found.`,
+    });
   }
-  res.locals.canonicalUrl = canonicalUrl(req, publicPaths.project(pageData.project.slug));
+  res.locals.canonicalUrl = canonicalUrl(
+    req,
+    publicPaths.project(pageData.project.slug),
+  );
   const { origin, appName } = siteBase(req);
   res.locals.structuredData = serializeJsonLd(
     projectGraph({
@@ -134,9 +172,9 @@ const showProjectPage = (req, res) => {
       category: pageData.category,
       feature: pageData.feature,
       changelogs: pageData.changelogs,
-    })
+    }),
   );
-  res.render('public/project', pageData);
+  res.render("public/project", pageData);
 };
 
 module.exports = {

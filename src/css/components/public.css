@@ -179,7 +179,7 @@
 }
 
 @layer utilities {
-  .pub-nav-link[aria-current='page'] {
+  .pub-nav-link[aria-current="page"] {
     @apply bg-brand-600 text-white hover:bg-brand-600 hover:text-white;
   }
   .chip-hero i {

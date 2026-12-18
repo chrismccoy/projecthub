@@ -1,4 +1,4 @@
-const { openDatabase } = require('./open');
+const { openDatabase } = require("./open");
 
 let connection = null;
 let statements = new Map();
@@ -17,7 +17,8 @@ const connect = (file) => {
 };
 
 const getDb = () => {
-  if (!connection) throw new Error('The database is not open. Call connect first.');
+  if (!connection)
+    throw new Error("The database is not open. Call connect first.");
   return connection;
 };
 

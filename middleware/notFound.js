@@ -1,4 +1,4 @@
-const { renderNotFound } = require('../utils/responses');
+const { renderNotFound } = require("../utils/responses");
 
 const notFoundHandler = (req, res) => renderNotFound(res);
 

@@ -111,7 +111,7 @@
   .search-dialog[open] {
     @apply flex flex-col;
   }
-  .search-option[aria-selected='true'] {
+  .search-option[aria-selected="true"] {
     @apply bg-indigo-50 text-brand-700 ring-1 ring-inset ring-brand-500;
   }
 }

@@ -1,7 +1,7 @@
-const { createHttpError } = require('./httpError');
+const { createHttpError } = require("./httpError");
 
 const requiredText = (value, label, max = Infinity) => {
-  if (typeof value !== 'string' || !value.trim()) {
+  if (typeof value !== "string" || !value.trim()) {
     throw createHttpError(400, `${label} is required.`);
   }
   const trimmed = value.trim();
@@ -11,10 +11,10 @@ const requiredText = (value, label, max = Infinity) => {
   return trimmed;
 };
 
-const stringOrEmpty = (value) => (typeof value === 'string' ? value : '');
+const stringOrEmpty = (value) => (typeof value === "string" ? value : "");
 
 const pickAllowed = (value, fallback, isAllowed, message) => {
-  if (value === undefined || value === null || value === '') return fallback;
+  if (value === undefined || value === null || value === "") return fallback;
   if (!isAllowed(value)) throw createHttpError(400, message);
   return value;
 };
